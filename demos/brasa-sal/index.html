@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brasa & Sal — Parrilla e cozinha autoral</title>
+<meta name="description" content="Brasa & Sal: parrilla na lenha e cozinha autoral desde 2012. Cortes maturados, polvo na brasa e mesa para compartilhar. Reserve pelo WhatsApp.">
+<meta name="theme-color" content="#1a1210">
+<script>document.documentElement.classList.add("js")</script>
+<script>if(window.self!==window.top)document.documentElement.classList.add("embed")</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.pexels.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#1a1210;--bg2:#211714;--bg3:#2a1e19;
+  --cream:#f5e9d6;--mute:#c2b29b;--dim:#9a8a76;
+  --acc:#e8a24a;--acc2:#f2b866;
+  --line:rgba(245,233,214,.13);--line2:rgba(245,233,214,.22);
+  --gut:clamp(16px,4vw,40px);--max:1200px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --hh:72px;
+}
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--cream);line-height:1.65;font-size:1rem;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+h1,h2,h3,.serif{font-family:Fraunces,Georgia,serif;font-weight:500;letter-spacing:-.015em;font-optical-sizing:auto}
+h1,h2,h3,h4,p,blockquote,li{overflow-wrap:break-word}
+p{hyphens:auto}
+h1,h2{text-wrap:balance}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.wrap{width:100%;max-width:calc(var(--max) + 2*var(--gut));margin-inline:auto;padding-inline:var(--gut)}
+section{scroll-margin-top:var(--hh)}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;color:var(--acc);letter-spacing:.22em;font-size:.74rem;font-weight:500;text-transform:uppercase}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor;opacity:.7}
+h2{font-size:clamp(2rem,1.1rem + 3.4vw,3.6rem);line-height:1.06;margin:18px 0 0}
+h2 em,h1 em{font-style:italic;color:var(--acc);font-weight:400}
+.lead{color:var(--mute);font-size:clamp(1rem,.95rem + .25vw,1.12rem);max-width:56ch}
+
+/* Underline that draws */
+.ul{background-image:linear-gradient(currentColor,currentColor);background-size:0% 1px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .4s var(--ease),color .2s;padding-bottom:2px}
+.ul:hover,.ul:focus-visible{background-size:100% 1px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:50px;padding:0 28px;border-radius:4px;background:var(--acc);color:#1a1210;font-weight:600;font-size:.95rem;letter-spacing:.01em;border:1px solid var(--acc);cursor:pointer;transition:transform .22s var(--ease),background-color .22s,box-shadow .22s,border-color .22s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);background:var(--acc2);border-color:var(--acc2);box-shadow:0 14px 30px -14px rgba(232,162,74,.75)}
+.btn:active{transform:translateY(0) scale(.98);box-shadow:none;transition-duration:.08s}
+.btn .arr{transition:transform .25s var(--ease)}
+.btn:hover .arr{transform:translateX(3px)}
+.btn.ghost{background:transparent;color:var(--cream);border-color:var(--line2)}
+.btn.ghost:hover{background:rgba(245,233,214,.06);border-color:var(--cream);box-shadow:none}
+.btn.sm{min-height:44px;padding:0 20px;font-size:.88rem}
+
+/* Photo frames */
+.ph{position:relative;overflow:hidden;background:var(--bg3)}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.ph:hover img{transform:scale(1.03)}
+
+/* Header */
+.site-header{position:fixed;inset:0 0 auto 0;z-index:40;height:var(--hh);transition:background-color .35s,border-color .35s,backdrop-filter .35s;border-bottom:1px solid transparent}
+.site-header.scrolled,.nav-open .site-header{background:rgba(26,18,16,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom-color:var(--line)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;height:100%;gap:24px}
+.logo{font-family:Fraunces,serif;font-size:1.55rem;font-weight:600;letter-spacing:-.02em;line-height:1;display:inline-flex;align-items:center;min-height:44px}
+.logo span{color:var(--acc);font-style:italic;font-weight:400;margin:0 .08em}
+.nav{display:flex;align-items:center;gap:clamp(18px,2.4vw,34px);font-size:.9rem;color:var(--mute)}
+.nav a{display:inline-flex;align-items:center;min-height:44px}
+.nav a:hover{color:var(--cream)}
+.nav a .ul{padding-bottom:3px}
+.menu-btn{display:none;width:48px;height:48px;border:1px solid var(--line2);border-radius:4px;background:transparent;cursor:pointer;position:relative}
+.menu-btn span{position:absolute;left:14px;right:14px;height:1.5px;background:var(--cream);transition:transform .3s var(--ease),opacity .2s}
+.menu-btn span:nth-child(1){top:18px}.menu-btn span:nth-child(2){top:23px}.menu-btn span:nth-child(3){top:28px}
+.nav-open .menu-btn span:nth-child(1){transform:translateY(5px) rotate(45deg)}
+.nav-open .menu-btn span:nth-child(2){opacity:0}
+.nav-open .menu-btn span:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
+.mnav{position:fixed;inset:var(--hh) 0 0 0;z-index:39;background:var(--bg);padding:28px var(--gut) calc(32px + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:space-between;overflow-y:auto;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .3s,transform .35s var(--ease),visibility 0s .35s}
+.nav-open .mnav{opacity:1;visibility:visible;transform:none;transition:opacity .3s,transform .35s var(--ease),visibility 0s}
+.mnav ul{list-style:none}
+.mnav li{border-bottom:1px solid var(--line)}
+.mnav li a{display:flex;align-items:center;justify-content:space-between;min-height:64px;font-family:Fraunces,serif;font-size:clamp(1.6rem,7vw,2.2rem)}
+.mnav li a::after{content:"→";font-family:Inter,sans-serif;font-size:1rem;color:var(--acc)}
+.mnav .mnav-foot{margin-top:32px;color:var(--mute);font-size:.92rem;display:grid;gap:18px}
+.mnav .btn{width:100%}
+.nav-open body{overflow:hidden}
+
+/* Hero */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.hero-media{position:absolute;left:0;right:0;top:-12%;height:124%;z-index:-2;will-change:transform}
+.hero-media img{width:100%;height:100%;object-fit:cover;object-position:center 55%;animation:heroImg 2.2s var(--ease) both}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:
+  linear-gradient(180deg,rgba(26,18,16,.72) 0%,rgba(26,18,16,.25) 32%,rgba(26,18,16,.45) 62%,rgba(26,18,16,.96) 100%),
+  linear-gradient(90deg,rgba(26,18,16,.75) 0%,rgba(26,18,16,.2) 70%)}
+.hero .wrap{padding-top:calc(var(--hh) + 48px);padding-bottom:clamp(28px,5vw,48px)}
+.hero h1{font-size:clamp(2.7rem,1.2rem + 6.6vw,6.6rem);line-height:.98;letter-spacing:-.025em;margin:22px 0 24px;max-width:11.5ch;font-weight:400}
+.hero p{max-width:44ch;color:#e6d7c1;font-size:clamp(1.02rem,.96rem + .3vw,1.18rem)}
+.hero .cta{display:flex;align-items:center;gap:14px 28px;flex-wrap:wrap;margin-top:34px}
+.hero .cta .ul{color:var(--cream);font-weight:500;display:inline-flex;align-items:center;min-height:44px;background-position:0 calc(100% - 10px);padding:0}
+.hero-meta{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:12px 32px;margin-top:clamp(48px,9vh,96px);padding-top:20px;border-top:1px solid var(--line2);font-size:.86rem;color:var(--mute)}
+.hero-meta b{display:block;color:var(--cream);font-weight:500;font-size:.92rem}
+.h-in{animation:rise 1s var(--ease) both}
+.h-in.d1{animation-delay:.15s}.h-in.d2{animation-delay:.3s}.h-in.d3{animation-delay:.45s}.h-in.d4{animation-delay:.6s}.h-in.d5{animation-delay:.8s}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes heroImg{from{transform:scale(1.08)}to{transform:scale(1)}}
+
+/* Reveal (only hidden when JS is present) */
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0ms)}
+.js .rv.is-in{opacity:1;transform:none}
+
+/* Sections */
+.sec{padding-block:clamp(84px,11vw,150px)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px 64px;align-items:end;margin-bottom:clamp(40px,6vw,72px)}
+.sec-head .lead{justify-self:end}
+
+/* About */
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(40px,7vw,110px);align-items:center}
+.about-media{position:relative;padding-bottom:clamp(40px,8vw,90px);padding-right:clamp(28px,6vw,70px)}
+.about-media .main{aspect-ratio:4/5;border-radius:2px}
+.about-media .inset{position:absolute;right:0;bottom:0;width:48%;aspect-ratio:1;border:6px solid var(--bg);border-radius:2px}
+.about-text p{color:var(--mute);margin-top:18px;max-width:54ch}
+.about-text p.big{font-family:Fraunces,serif;font-size:clamp(1.25rem,1.05rem + .8vw,1.6rem);line-height:1.4;color:var(--cream);margin-top:28px}
+.sign{margin-top:28px;font-size:.9rem;color:var(--mute)}
+.sign b{display:block;font-family:Fraunces,serif;font-style:italic;font-weight:400;font-size:1.35rem;color:var(--acc)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
+.stats b{display:block;font-family:Fraunces,serif;font-weight:400;font-size:clamp(1.9rem,1.4rem + 1.6vw,2.8rem);line-height:1;color:var(--cream)}
+.stats span{display:block;margin-top:8px;font-size:.82rem;color:var(--mute);line-height:1.4}
+
+/* Menu */
+.menu{background:var(--bg2)}
+.dishes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,5vw,64px) clamp(24px,4vw,56px);padding-bottom:clamp(0px,7vw,96px)}
+.dish{position:relative}
+.dish:nth-child(even){top:clamp(0px,7vw,96px)}
+.dish .ph{aspect-ratio:5/4;border-radius:2px}
+.dish-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:22px}
+.dish-top small{color:var(--acc);letter-spacing:.18em;text-transform:uppercase;font-size:.7rem;font-weight:500}
+.dish h3{font-size:clamp(1.5rem,1.2rem + 1vw,2rem);line-height:1.15;margin-top:8px}
+.dish p{color:var(--mute);margin-top:8px;max-width:46ch}
+.price{font-family:Fraunces,serif;font-size:1.35rem;color:var(--acc);white-space:nowrap;font-weight:400}
+.price small{font-family:Inter,sans-serif;font-size:.72rem;letter-spacing:.06em;color:var(--mute);margin-right:4px;text-transform:none}
+.carta{margin-top:clamp(64px,9vw,120px);padding-top:clamp(40px,5vw,56px);border-top:1px solid var(--line)}
+.carta-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px 24px;margin-bottom:36px}
+.carta-head h3{font-size:clamp(1.6rem,1.2rem + 1.4vw,2.3rem)}
+.carta-head p{color:var(--mute);font-size:.92rem}
+.carta-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px clamp(32px,6vw,96px)}
+.carta-grid h4{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);font-weight:500;margin-bottom:8px}
+.carta-grid ul{list-style:none}
+.carta-grid li{padding:14px 0;border-bottom:1px solid var(--line)}
+.row{display:flex;align-items:baseline;gap:12px}
+.row .n{font-family:Fraunces,serif;font-size:1.18rem;min-width:0}
+.row .dots{flex:1;border-bottom:1px dotted rgba(245,233,214,.3);transform:translateY(-5px);min-width:16px}
+.row .p{font-family:Fraunces,serif;color:var(--acc);white-space:nowrap}
+.carta-grid li p{color:var(--dim);font-size:.9rem;margin-top:2px;line-height:1.5}
+
+/* Fire band */
+.fire{position:relative;isolation:isolate;overflow:hidden;padding-block:clamp(100px,14vw,180px)}
+.fire .bg{position:absolute;inset:0;z-index:-2}
+.fire .bg img{width:100%;height:100%;object-fit:cover}
+.fire::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--bg2) 0%,rgba(26,18,16,.55) 22%,rgba(26,18,16,.6) 78%,var(--bg) 100%),linear-gradient(90deg,rgba(26,18,16,.85),rgba(26,18,16,.35))}
+.fire blockquote{font-family:Fraunces,serif;font-weight:300;font-size:clamp(2.3rem,1rem + 6vw,6rem);line-height:1.02;letter-spacing:-.025em;max-width:14ch;text-wrap:balance}
+.fire blockquote em{color:var(--acc)}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px clamp(24px,4vw,56px);margin-top:clamp(48px,7vw,88px)}
+.steps li{border-top:1px solid var(--line2);padding-top:20px}
+.steps span{font-family:Fraunces,serif;font-style:italic;color:var(--acc);font-size:1.05rem}
+.steps h3{font-size:1.4rem;margin:6px 0 8px}
+.steps p{color:#d9c9b2;font-size:.95rem;max-width:36ch}
+
+/* Gallery */
+.mosaic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(150px,19vw,270px);gap:clamp(8px,1.2vw,16px)}
+.mosaic .ph{border-radius:2px}
+.g1{grid-column:1/3;grid-row:1/3}
+.g2{grid-column:3;grid-row:1}
+.g3{grid-column:4;grid-row:1/3}
+.g4{grid-column:3;grid-row:2}
+.features{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:32px;color:var(--mute);font-size:.92rem}
+.features b{color:var(--cream);font-weight:500;font-family:Fraunces,serif;font-size:1.15rem;margin-right:6px}
+
+/* Reviews */
+.reviews{background:var(--bg2)}
+.rating{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;justify-self:end;color:var(--mute);font-size:.92rem}
+.rating b{font-family:Fraunces,serif;font-weight:400;font-size:clamp(2.6rem,2rem + 2vw,3.6rem);line-height:1;color:var(--cream)}
+.rev-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,28px)}
+.rev{border:1px solid var(--line);padding:clamp(26px,3vw,36px);border-radius:2px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;background:rgba(26,18,16,.5)}
+.stars{color:var(--acc);letter-spacing:.2em;font-size:.85rem}
+.rev blockquote{font-family:Fraunces,serif;font-size:clamp(1.15rem,1.05rem + .4vw,1.35rem);line-height:1.45;margin-top:16px}
+.rev figcaption{font-size:.86rem;color:var(--mute)}
+.rev figcaption b{display:block;color:var(--cream);font-weight:500}
+
+/* Visit */
+.addr{font-family:Fraunces,serif;font-weight:300;font-size:clamp(2.5rem,.9rem + 7.6vw,8.4rem);line-height:.98;letter-spacing:-.035em;margin:22px 0 0;text-wrap:balance}
+.addr em{font-style:italic;color:var(--acc)}
+.addr-sub{margin-top:18px;color:var(--mute);font-size:1.02rem}
+.visit-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);margin-top:clamp(48px,7vw,88px)}
+.visit-grid h3{font-size:.72rem;font-family:Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);font-weight:500;margin-bottom:6px}
+.list{list-style:none}
+.list li{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);color:var(--mute);min-height:56px}
+.list li b{color:var(--cream);font-weight:500;text-align:right}
+.list li.today{color:var(--cream)}
+.list li.today .tag{display:inline-block}
+.tag{display:none;margin-left:10px;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:#1a1210;background:var(--acc);padding:3px 8px;border-radius:999px;vertical-align:middle;font-weight:600}
+.list a.ul{color:var(--cream);font-weight:500}
+
+/* Reservation */
+.reserve{position:relative;isolation:isolate;overflow:hidden}
+.reserve .bg{position:absolute;inset:0;z-index:-2}
+.reserve .bg img{width:100%;height:100%;object-fit:cover}
+.reserve::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(26,18,16,.94) 0%,rgba(26,18,16,.82) 55%,rgba(26,18,16,.7) 100%)}
+.res-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,110px);align-items:center}
+.res-text .lead{margin-top:20px}
+.perks{list-style:none;margin-top:32px;display:grid;gap:14px;color:#e2d3bd}
+.perks li{display:flex;gap:14px;align-items:baseline}
+.perks li::before{content:"";flex:none;width:18px;height:1px;background:var(--acc);transform:translateY(-4px)}
+.form{background:rgba(26,18,16,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line2);border-radius:4px;padding:clamp(24px,3.6vw,44px)}
+.form h3{font-size:1.6rem;margin-bottom:6px}
+.form .hint{color:var(--mute);font-size:.9rem;margin-bottom:24px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.field{display:grid;gap:8px;min-width:0}
+.field.full{grid-column:1/-1}
+.field label{font-size:.8rem;letter-spacing:.06em;color:var(--mute);font-weight:500}
+.field input,.field select{width:100%;min-width:0;min-height:50px;padding:0 14px;background:rgba(245,233,214,.05);border:1px solid var(--line2);border-radius:4px;color:var(--cream);color-scheme:dark;transition:border-color .2s,background-color .2s;font-size:1rem}
+.field select{appearance:none;-webkit-appearance:none;padding-right:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23e8a24a' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.field select option{background:#241915;color:var(--cream)}
+.field input:hover,.field select:hover{border-color:rgba(245,233,214,.38)}
+.field input:focus,.field select:focus{outline:none;border-color:var(--acc);background-color:rgba(245,233,214,.08)}
+.field input::placeholder{color:var(--dim)}
+.field select:disabled{opacity:.55;cursor:not-allowed}
+.form .btn{width:100%;margin-top:24px}
+.status{min-height:1.4em;margin-top:14px;font-size:.88rem;color:var(--acc2)}
+.demo-note{margin-top:6px;font-size:.8rem;color:var(--dim)}
+
+/* Footer */
+.footer{padding:28px 0;border-top:1px solid var(--line);color:var(--dim);font-size:.84rem;text-align:center}
+.footer a{color:var(--mute)}
+
+/* Floating back pill */
+.back{position:fixed;bottom:18px;left:18px;z-index:50;background:var(--cream);color:#1a1210;padding:0 18px;min-height:44px;display:inline-flex;align-items:center;border-radius:999px;font:500 .82rem Inter,sans-serif;box-shadow:0 8px 28px rgba(0,0,0,.45);transition:transform .2s var(--ease)}
+.back:hover{transform:translateY(-2px)}
+.back:active{transform:translateY(0) scale(.98)}
+
+/* Mobile action bar */
+.mbar{display:none}
+
+@media (max-width:1023px){
+  .sec-head{grid-template-columns:minmax(0,1fr)}
+  .sec-head .lead,.rating{justify-self:start}
+  .rev-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .rev:last-child{grid-column:1/-1}
+}
+@media (max-width:859px){
+  :root{--hh:64px}
+  .nav,.site-header .btn{display:none}
+  .menu-btn{display:block}
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:45;align-items:center;justify-content:space-between;gap:12px;padding:12px var(--gut) calc(12px + env(safe-area-inset-bottom));background:rgba(26,18,16,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line);transition:transform .35s var(--ease)}
+  .mbar.hide,.nav-open .mbar{transform:translateY(110%)}
+  .mbar span{font-size:.8rem;color:var(--mute);line-height:1.3;min-width:0}
+  .mbar span b{display:block;color:var(--cream);font-weight:500;font-size:.88rem}
+  .mbar .btn{min-height:48px;padding:0 22px;flex:none}
+  .back{bottom:calc(88px + env(safe-area-inset-bottom));left:12px}
+  .about{grid-template-columns:minmax(0,1fr)}
+  .about-media{max-width:560px}
+  .res-grid,.visit-grid{grid-template-columns:minmax(0,1fr)}
+  .hero-meta{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .hero-meta div:last-child{display:none}
+}
+@media (max-width:699px){
+  .dishes{grid-template-columns:minmax(0,1fr);padding-bottom:0}
+  .dish:nth-child(even){top:0}
+  .carta-grid{grid-template-columns:minmax(0,1fr)}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .rev-grid{grid-template-columns:minmax(0,1fr)}
+  .mosaic{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(120px,36vw,240px)}
+  .g1{grid-column:1/3;grid-row:1/3}
+  .g2{grid-column:1;grid-row:3}
+  .g3{grid-column:2;grid-row:3/5}
+  .g4{grid-column:1;grid-row:4}
+  .stats{gap:14px}
+}
+@media (max-width:479px){
+  .fields{grid-template-columns:minmax(0,1fr)}
+  .hero-meta{grid-template-columns:minmax(0,1fr)}
+  .hero-meta div:nth-child(2){display:none}
+  .mbar span{display:none}
+  .mbar .btn{flex:1}
+  .about-media .inset{width:52%;border-width:4px}
+}
+
+.embed .back{display:none}
+@media(max-width:860px){.back{width:44px;height:44px;min-height:44px;padding:0!important;justify-content:center;font-size:0!important;border-radius:50%}.back::before{content:"←";font-size:18px;line-height:1}}
+.embed .mbar{display:none}
+@media (max-width:859px){.embed body{padding-bottom:0}}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .rv{opacity:1;transform:none}
+  .ph:hover img{transform:none}
+  .hero-media{transform:none!important}
+}
+</style>
+</head>
+<body>
+<a class="back" href="../../index.html" aria-label="Voltar ao portfólio">← Voltar ao portfólio</a>
+
+<header class="site-header" id="topo">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="Brasa & Sal, início">Brasa<span>&amp;</span>Sal</a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#sobre"><span class="ul">Nossa história</span></a>
+      <a href="#cardapio"><span class="ul">Cardápio</span></a>
+      <a href="#casa"><span class="ul">A casa</span></a>
+      <a href="#avaliacoes"><span class="ul">Avaliações</span></a>
+      <a href="#visite"><span class="ul">Visite</span></a>
+    </nav>
+    <a class="btn sm" href="#reserva">Reservar mesa</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="mnav" id="mnav" aria-label="Menu" role="dialog" aria-modal="true">
+  <ul>
+    <li><a href="#sobre">Nossa história</a></li>
+    <li><a href="#cardapio">Cardápio</a></li>
+    <li><a href="#casa">A casa</a></li>
+    <li><a href="#avaliacoes">Avaliações</a></li>
+    <li><a href="#visite">Horários e endereço</a></li>
+  </ul>
+  <div class="mnav-foot">
+    <p>Rua das Acácias, 128 · Centro<br>Ter a Dom · (11) 4000-0000</p>
+    <a class="btn" href="#reserva">Reservar mesa <span class="arr" aria-hidden="true">→</span></a>
+  </div>
+</div>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="inicio" aria-labelledby="hero-title">
+  <div class="hero-media">
+    <img src="https://images.pexels.com/photos/3997609/pexels-photo-3997609.jpeg?auto=compress&cs=tinysrgb&w=1800"
+      srcset="https://images.pexels.com/photos/3997609/pexels-photo-3997609.jpeg?auto=compress&cs=tinysrgb&w=800 800w,
+              https://images.pexels.com/photos/3997609/pexels-photo-3997609.jpeg?auto=compress&cs=tinysrgb&w=1300 1300w,
+              https://images.pexels.com/photos/3997609/pexels-photo-3997609.jpeg?auto=compress&cs=tinysrgb&w=1800 1800w,
+              https://images.pexels.com/photos/3997609/pexels-photo-3997609.jpeg?auto=compress&cs=tinysrgb&w=2400 2400w"
+      sizes="100vw" alt="Carnes assando sobre a brasa, com chamas subindo da grelha" fetchpriority="high">
+  </div>
+  <div class="wrap">
+    <span class="eyebrow h-in d1">Parrilla na lenha · cozinha autoral</span>
+    <h1 id="hero-title" class="h-in d2">O sabor do <em>fogo</em>, do jeito certo.</h1>
+    <p class="h-in d3">Cortes maturados, brasa de lenha e ingredientes frescos. Uma mesa feita para demorar, conversar e compartilhar.</p>
+    <div class="cta h-in d4">
+      <a class="btn" href="#reserva">Reservar mesa <span class="arr" aria-hidden="true">→</span></a>
+      <a class="ul" href="#cardapio">Ver o cardápio</a>
+    </div>
+    <div class="hero-meta h-in d5">
+      <div><b>Ter a Dom</b>Jantar e almoço no fim de semana</div>
+      <div><b>Rua das Acácias, 128</b>Centro · estacionamento conveniado</div>
+      <div><b>Desde 2012</b>Fogo aceso todos os dias às 16h</div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section class="sec" id="sobre" aria-labelledby="sobre-title">
+  <div class="wrap about">
+    <div class="about-media rv">
+      <div class="ph main">
+        <img src="https://images.pexels.com/photos/18799034/pexels-photo-18799034.jpeg?auto=compress&cs=tinysrgb&w=900" width="900" height="1125" loading="lazy" alt="Retrato do chef trabalhando na cozinha do restaurante">
+      </div>
+      <div class="ph inset">
+        <img src="https://images.pexels.com/photos/8792849/pexels-photo-8792849.jpeg?auto=compress&cs=tinysrgb&w=600" width="600" height="600" loading="lazy" alt="Cozinheiro de avental fatiando carne grelhada na tábua de madeira">
+      </div>
+    </div>
+    <div class="about-text">
+      <span class="eyebrow rv">Nossa história</span>
+      <h2 id="sobre-title" class="rv">Tradição que vem <em>da brasa</em></h2>
+      <p class="big rv">Desde 2012, servimos pratos preparados lentamente, com fogo de lenha e respeito ao ingrediente.</p>
+      <p class="rv">Cada corte é maturado na casa e grelhado no ponto exato, sobre lenha de eucalipto e árvores frutíferas. Os legumes vêm de produtores da região, o pão sai do nosso forno e o sal é só o necessário.</p>
+      <p class="rv">Aqui, o tempo é parte da receita — e a mesa é lugar de encontro.</p>
+      <p class="sign rv"><b>Tomás Ribeiro</b>Chef e fundador</p>
+      <div class="stats" data-stagger>
+        <div class="rv"><b>2012</b><span>ano em que acendemos o primeiro fogo</span></div>
+        <div class="rv"><b>21</b><span>dias de maturação a seco nos cortes nobres</span></div>
+        <div class="rv"><b>12h</b><span>de fogo lento para a costela da casa</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CARDÁPIO -->
+<section class="sec menu" id="cardapio" aria-labelledby="cardapio-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow rv">Cardápio</span>
+        <h2 id="cardapio-title" class="rv">Os queridinhos <em>da casa</em></h2>
+      </div>
+      <p class="lead rv">Quatro pratos que definem a Brasa &amp; Sal. O cardápio muda um pouco a cada estação, mas estes nunca saem da mesa.</p>
+    </div>
+
+    <div class="dishes" data-stagger>
+      <article class="dish rv">
+        <div class="ph"><img src="https://images.pexels.com/photos/8694617/pexels-photo-8694617.jpeg?auto=compress&cs=tinysrgb&w=900" width="900" height="720" loading="lazy" alt="Ancho fatiado sobre tábua de madeira, mostrando o ponto rosado"></div>
+        <div class="dish-top"><small>Carnes</small><span class="price"><small>R$</small>89</span></div>
+        <h3>Ancho na Brasa</h3>
+        <p>Corte nobre maturado, farofa de alho e batatas rústicas.</p>
+      </article>
+      <article class="dish rv">
+        <div class="ph"><img src="https://images.pexels.com/photos/8250702/pexels-photo-8250702.jpeg?auto=compress&cs=tinysrgb&w=900" width="900" height="720" loading="lazy" alt="Costela assando na grelha, com fumaça subindo"></div>
+        <div class="dish-top"><small>Carnes</small><span class="price"><small>R$</small>74</span></div>
+        <h3>Costela 12 horas</h3>
+        <p>Assada lentamente, com purê de mandioca e molho barbecue.</p>
+      </article>
+      <article class="dish rv">
+        <div class="ph"><img src="https://images.pexels.com/photos/14885388/pexels-photo-14885388.jpeg?auto=compress&cs=tinysrgb&w=900" width="900" height="720" loading="lazy" alt="Polvo grelhado servido em prato branco com folhas e molho"></div>
+        <div class="dish-top"><small>Do mar</small><span class="price"><small>R$</small>96</span></div>
+        <h3>Polvo Grelhado</h3>
+        <p>Azeite de ervas, batata murro e pimentão assado.</p>
+      </article>
+      <article class="dish rv">
+        <div class="ph"><img src="https://images.pexels.com/photos/5163948/pexels-photo-5163948.jpeg?auto=compress&cs=tinysrgb&w=900" width="900" height="720" loading="lazy" alt="Bolo de chocolate quente servido em prato de cerâmica branca"></div>
+        <div class="dish-top"><small>Sobremesa</small><span class="price"><small>R$</small>34</span></div>
+        <h3>Petit Gâteau</h3>
+        <p>Chocolate belga, sorvete de baunilha e calda quente.</p>
+      </article>
+    </div>
+
+    <div class="carta">
+      <div class="carta-head rv">
+        <h3>Para completar a mesa</h3>
+        <p>Porções pensadas para compartilhar · serviço de 10% opcional</p>
+      </div>
+      <div class="carta-grid" data-stagger>
+        <div class="rv">
+          <h4>Entradas</h4>
+          <ul>
+            <li><div class="row"><span class="n">Provoleta</span><span class="dots" aria-hidden="true"></span><span class="p">R$ 38</span></div><p>Queijo grelhado com mel, orégano e pão artesanal.</p></li>
+            <li><div class="row"><span class="n">Pão da casa</span><span class="dots" aria-hidden="true"></span><span class="p">R$ 24</span></div><p>Fermentação natural, manteiga defumada e flor de sal.</p></li>
+            <li><div class="row"><span class="n">Chorizo artesanal</span><span class="dots" aria-hidden="true"></span><span class="p">R$ 36</span></div><p>Linguiça da casa na brasa com chimichurri fresco.</p></li>
+          </ul>
+        </div>
+        <div class="rv">
+          <h4>Da horta</h4>
+          <ul>
+            <li><div class="row"><span class="n">Legumes na Lenha</span><span class="dots" aria-hidden="true"></span><span class="p">R$ 52</span></div><p>Seleção da estação com chimichurri e creme de ricota.</p></li>
+            <li><div class="row"><span class="n">Batatas rústicas</span><span class="dots" aria-hidden="true"></span><span class="p">R$ 26</span></div><p>Assadas na gordura da costela, alecrim e alho confitado.</p></li>
+            <li><div class="row"><span class="n">Folhas e tomates assados</span><span class="dots" aria-hidden="true"></span><span class="p">R$ 29</span></div><p>Vinagrete de mostarda, castanhas e queijo curado.</p></li>
+          </ul>
+        </div>
+        <div class="rv">
+          <h4>Sobremesas</h4>
+          <ul>
+            <li><div class="row"><span class="n">Pudim defumado</span><span class="dots" aria-hidden="true"></span><span class="p">R$ 28</span></div><p>Cozido na brasa, com calda de rapadura.</p></li>
+            <li><div class="row"><span class="n">Abacaxi na brasa</span><span class="dots" aria-hidden="true"></span><span class="p">R$ 26</span></div><p>Canela, sorvete de coco e raspas de limão.</p></li>
+          </ul>
+        </div>
+        <div class="rv">
+          <h4>Para beber</h4>
+          <ul>
+            <li><div class="row"><span class="n">Vinho em taça</span><span class="dots" aria-hidden="true"></span><span class="p">a partir de R$ 32</span></div><p>Carta com 80 rótulos, curada para acompanhar a brasa.</p></li>
+            <li><div class="row"><span class="n">Drinks autorais</span><span class="dots" aria-hidden="true"></span><span class="p">a partir de R$ 36</span></div><p>Clássicos com um toque defumado do nosso bar.</p></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOGO -->
+<section class="fire" aria-labelledby="fogo-title">
+  <div class="bg"><img src="https://images.pexels.com/photos/10364344/pexels-photo-10364344.jpeg?auto=compress&cs=tinysrgb&w=1800" loading="lazy" alt="Brasas vermelhas e carvão em close, ainda acesos"></div>
+  <div class="wrap">
+    <span class="eyebrow rv">O método</span>
+    <h2 id="fogo-title" class="sr-only">O método</h2>
+    <blockquote class="rv">Lenha, tempo e sal. <em>Só isso.</em></blockquote>
+    <ol class="steps" data-stagger>
+      <li class="rv"><span>01</span><h3>Maturação</h3><p>Cortes descansam até 21 dias em câmara própria, ganhando maciez e sabor.</p></li>
+      <li class="rv"><span>02</span><h3>Brasa viva</h3><p>A lenha queima por horas até virar brasa. Nada de gás, nada de atalho.</p></li>
+      <li class="rv"><span>03</span><h3>Descanso</h3><p>Depois da grelha, a carne repousa antes do corte. É ali que o suco fica.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- A CASA -->
+<section class="sec" id="casa" aria-labelledby="casa-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow rv">A casa</span>
+        <h2 id="casa-title" class="rv">Luz baixa, mesa cheia, <em>fogo à vista</em></h2>
+      </div>
+      <p class="lead rv">Um salão de madeira e tijolo em volta da parrilla aberta. Do seu lugar, dá para ver o chef trabalhando — e sentir o cheiro da lenha.</p>
+    </div>
+    <div class="mosaic" data-stagger>
+      <div class="ph g1 rv"><img src="https://images.pexels.com/photos/5779781/pexels-photo-5779781.jpeg?auto=compress&cs=tinysrgb&w=1200" loading="lazy" alt="Cozinheiro grelhando carnes sobre chamas altas"></div>
+      <div class="ph g2 rv"><img src="https://images.pexels.com/photos/776538/pexels-photo-776538.jpeg?auto=compress&cs=tinysrgb&w=700" loading="lazy" alt="Salão do restaurante com mesas postas e iluminação quente"></div>
+      <div class="ph g3 rv"><img src="https://images.pexels.com/photos/5791661/pexels-photo-5791661.jpeg?auto=compress&cs=tinysrgb&w=700" loading="lazy" alt="Amigos brindando com taças de vinho em um jantar à luz de velas"></div>
+      <div class="ph g4 rv"><img src="https://images.pexels.com/photos/3756623/pexels-photo-3756623.jpeg?auto=compress&cs=tinysrgb&w=700" loading="lazy" alt="Garçom servindo vinho tinto na taça à mesa"></div>
+    </div>
+    <div class="features rv">
+      <span><b>80</b>lugares no salão</span>
+      <span><b>14</b>lugares na sala privativa</span>
+      <span><b>80</b>rótulos na carta de vinhos</span>
+    </div>
+  </div>
+</section>
+
+<!-- AVALIAÇÕES -->
+<section class="sec reviews" id="avaliacoes" aria-labelledby="avaliacoes-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow rv">Avaliações</span>
+        <h2 id="avaliacoes-title" class="rv">Quem senta, <em>volta</em></h2>
+      </div>
+      <p class="rating rv"><b>4,9</b><span>de média em mais de 1.200 avaliações</span></p>
+    </div>
+    <div class="rev-grid" data-stagger>
+      <figure class="rev rv">
+        <div><div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
+        <blockquote>“O ancho chegou no ponto que pedi, com aquela crosta de brasa. Serviço atento sem ser invasivo.”</blockquote></div>
+        <figcaption><b>Mariana L.</b>Jantar de aniversário</figcaption>
+      </figure>
+      <figure class="rev rv">
+        <div><div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
+        <blockquote>“A costela desmancha no garfo. Pedimos a provoleta de entrada e já voltamos duas vezes.”</blockquote></div>
+        <figcaption><b>Rafael C.</b>Almoço de sábado</figcaption>
+      </figure>
+      <figure class="rev rv">
+        <div><div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
+        <blockquote>“Reservamos pelo WhatsApp em minutos. Ambiente quente, vinho bem indicado, polvo impecável.”</blockquote></div>
+        <figcaption><b>Helena e Jorge</b>Jantar a dois</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- VISITE -->
+<section class="sec" id="visite" aria-labelledby="visite-title">
+  <div class="wrap">
+    <span class="eyebrow rv">Como chegar</span>
+    <h2 id="visite-title" class="sr-only">Horários e endereço</h2>
+    <p class="addr rv">Rua das Acácias, <em>128</em></p>
+    <p class="addr-sub rv">Centro · a duas quadras da praça principal</p>
+    <div class="visit-grid">
+      <div class="rv">
+        <h3>Horários</h3>
+        <ul class="list" id="hours">
+          <li data-days="2,3,4"><span>Terça a quinta</span> <b>18h — 23h</b></li>
+          <li data-days="5,6"><span>Sexta e sábado</span> <b>12h — 00h</b></li>
+          <li data-days="0"><span>Domingo</span> <b>12h — 17h</b></li>
+          <li data-days="1"><span>Segunda</span> <b>Fechado</b></li>
+        </ul>
+      </div>
+      <div class="rv">
+        <h3>Contato e serviços</h3>
+        <ul class="list">
+          <li>Telefone <b><a class="ul" href="tel:+551140000000">(11) 4000-0000</a></b></li>
+          <li>Estacionamento <b>Conveniado</b></li>
+          <li>Delivery <b>iFood</b></li>
+          <li>Eventos e grupos <b><a class="ul" href="#reserva">Sala privativa</a></b></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVA -->
+<section class="sec reserve" id="reserva" aria-labelledby="reserva-title">
+  <div class="bg"><img src="https://images.pexels.com/photos/6162883/pexels-photo-6162883.jpeg?auto=compress&cs=tinysrgb&w=1600" loading="lazy" alt="Mesa em salão escuro iluminado por luminárias pendentes"></div>
+  <div class="wrap res-grid">
+    <div class="res-text">
+      <span class="eyebrow rv">Reservas</span>
+      <h2 id="reserva-title" class="rv">Reserve sua <em>mesa</em></h2>
+      <p class="lead rv">Garanta seu lugar para jantares, aniversários e eventos. Preencha ao lado e confirmamos pelo WhatsApp.</p>
+      <ul class="perks" data-stagger>
+        <li class="rv">Confirmação em poucos minutos, direto no WhatsApp</li>
+        <li class="rv">Tolerância de 15 minutos para a mesa reservada</li>
+        <li class="rv">Grupos acima de 10 pessoas: sala privativa sob consulta</li>
+      </ul>
+    </div>
+    <form class="form rv" id="res-form" novalidate>
+      <h3>Pedido de reserva</h3>
+      <p class="hint">Leva menos de um minuto.</p>
+      <div class="fields">
+        <div class="field full">
+          <label for="f-nome">Nome</label>
+          <input id="f-nome" name="nome" type="text" autocomplete="name" placeholder="Seu nome" required>
+        </div>
+        <div class="field">
+          <label for="f-data">Data</label>
+          <input id="f-data" name="data" type="date" required>
+        </div>
+        <div class="field">
+          <label for="f-hora">Horário</label>
+          <select id="f-hora" name="hora" required>
+            <option value="">Escolha a data</option>
+            <option>12:00</option><option>12:30</option><option>13:00</option><option>13:30</option><option>14:00</option>
+            <option>18:00</option><option>18:30</option><option>19:00</option><option>19:30</option><option>20:00</option><option>20:30</option><option>21:00</option><option>21:30</option><option>22:00</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label for="f-pessoas">Número de pessoas</label>
+          <select id="f-pessoas" name="pessoas" required>
+            <option value="">Selecione</option>
+            <option value="1">1 pessoa</option>
+            <option value="2">2 pessoas</option>
+            <option value="3">3 pessoas</option>
+            <option value="4">4 pessoas</option>
+            <option value="5">5 pessoas</option>
+            <option value="6">6 pessoas</option>
+            <option value="7">7 pessoas</option>
+            <option value="8">8 pessoas</option>
+            <option value="9">9 pessoas</option>
+            <option value="10">10 pessoas</option>
+            <option value="Mais de 10">Mais de 10 pessoas</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn" type="submit">Pedir reserva pelo WhatsApp <span class="arr" aria-hidden="true">→</span></button>
+      <p class="status" id="f-status" role="status" aria-live="polite"></p>
+      <p class="demo-note">Demonstração: o pedido chega no WhatsApp da Vinco Hub.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">Site demonstrativo criado pela <a class="ul" href="../../index.html">Vinco Hub</a> · conteúdo fictício · Fotos: Pexels</div>
+</footer>
+
+<div class="mbar" id="mbar">
+  <span id="mbar-today"><b>Brasa &amp; Sal</b>Ter a Dom</span>
+  <a class="btn" href="#reserva">Reservar mesa <span class="arr" aria-hidden="true">→</span></a>
+</div>
+
+<script>
+(function(){
+  var d=document, root=d.documentElement;
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* 1. Reveal on scroll (runs first so content never stays hidden) */
+  var items=[].slice.call(d.querySelectorAll(".rv"));
+  [].forEach.call(d.querySelectorAll("[data-stagger]"),function(g){
+    [].forEach.call(g.querySelectorAll(".rv"),function(el,i){el.style.setProperty("--d",(i*110)+"ms")});
+  });
+  function showAll(){items.forEach(function(el){el.classList.add("is-in")})}
+  if(reduce||!("IntersectionObserver" in window)){showAll()}
+  else{
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add("is-in");io.unobserve(e.target)}});
+    },{rootMargin:"0px 0px -8% 0px",threshold:.12});
+    items.forEach(function(el){io.observe(el)});
+  }
+
+  try{
+    /* 2. Header state */
+    var header=d.querySelector(".site-header");
+    var hero=d.querySelector(".hero"), media=d.querySelector(".hero-media");
+    var ticking=false;
+    function frame(){
+      ticking=false;
+      var y=window.pageYOffset||0;
+      header.classList.toggle("scrolled",y>40);
+      if(!reduce&&media&&hero){
+        var h=hero.offsetHeight;
+        if(y<h){media.style.transform="translate3d(0,"+Math.min(y*.22,h*.11).toFixed(1)+"px,0)"}
+      }
+    }
+    window.addEventListener("scroll",function(){if(!ticking){ticking=true;requestAnimationFrame(frame)}},{passive:true});
+    frame();
+
+    /* 3. Mobile menu */
+    var btn=d.querySelector(".menu-btn"), mnav=d.getElementById("mnav");
+    function setNav(open){
+      root.classList.toggle("nav-open",open);
+      btn.setAttribute("aria-expanded",open?"true":"false");
+      btn.setAttribute("aria-label",open?"Fechar menu":"Abrir menu");
+    }
+    btn.addEventListener("click",function(){setNav(!root.classList.contains("nav-open"))});
+    [].forEach.call(mnav.querySelectorAll("a"),function(a){a.addEventListener("click",function(){setNav(false)})});
+    d.addEventListener("keydown",function(e){if(e.key==="Escape"&&root.classList.contains("nav-open")){setNav(false);btn.focus()}});
+    window.addEventListener("resize",function(){if(window.innerWidth>859&&root.classList.contains("nav-open"))setNav(false)});
+
+    /* 4. Opening hours: highlight today */
+    var sched={0:[12,17],1:null,2:[18,23],3:[18,23],4:[18,23],5:[12,24],6:[12,24]};
+    function fmtH(n){return (n===24?"00":n)+"h"}
+    var today=new Date().getDay();
+    [].forEach.call(d.querySelectorAll("#hours li"),function(li){
+      if(li.getAttribute("data-days").split(",").indexOf(String(today))>-1){
+        li.classList.add("today");
+        var t=d.createElement("span");t.className="tag";t.textContent="hoje";
+        li.children[0].appendChild(t);
+      }
+    });
+    var mt=d.getElementById("mbar-today"), s=sched[today];
+    if(mt){mt.innerHTML="<b>"+(s?"Aberto hoje":"Hoje fechado")+"</b>"+(s?fmtH(s[0])+" — "+fmtH(s[1]):"Voltamos amanhã, 18h")}
+
+    /* 5. Hide mobile bar while the reservation form is on screen */
+    var mbar=d.getElementById("mbar"), res=d.getElementById("reserva");
+    if(mbar&&res&&"IntersectionObserver" in window){
+      new IntersectionObserver(function(en){mbar.classList.toggle("hide",en[0].isIntersecting)},{threshold:.25}).observe(res);
+    }
+
+    /* 6. Reservation form -> WhatsApp */
+    var form=d.getElementById("res-form"), fData=d.getElementById("f-data"), fHora=d.getElementById("f-hora"), status=d.getElementById("f-status");
+    var dias=["domingo","segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado"];
+    function pad(n){return (n<10?"0":"")+n}
+    var now=new Date();
+    fData.min=now.getFullYear()+"-"+pad(now.getMonth()+1)+"-"+pad(now.getDate());
+    function parseDate(v){var p=v.split("-");return p.length===3?new Date(+p[0],+p[1]-1,+p[2]):null}
+    function fillTimes(){
+      var dt=parseDate(fData.value);
+      fHora.innerHTML="";
+      var first=d.createElement("option");first.value="";
+      if(!dt){first.textContent="Escolha a data";fHora.appendChild(first);fHora.disabled=true;return}
+      var sc=sched[dt.getDay()];
+      if(!sc){first.textContent="Fechado às segundas";fHora.appendChild(first);fHora.disabled=true;status.textContent="Às segundas o fogo descansa. Escolha outra data.";return}
+      status.textContent="";
+      first.textContent="Selecione";fHora.appendChild(first);fHora.disabled=false;
+      for(var m=sc[0]*60;m<=(sc[1]-1)*60;m+=30){
+        var o=d.createElement("option");o.textContent=pad(Math.floor(m/60))+":"+pad(m%60);fHora.appendChild(o);
+      }
+    }
+    fillTimes();
+    fData.addEventListener("change",fillTimes);
+    form.addEventListener("submit",function(e){
+      e.preventDefault();
+      var nome=form.nome.value.trim(), dt=parseDate(fData.value), hora=fHora.value, pes=form.pessoas.value;
+      if(!nome){status.textContent="Conte pra gente o seu nome.";form.nome.focus();return}
+      if(!dt){status.textContent="Escolha a data da reserva.";fData.focus();return}
+      if(!sched[dt.getDay()]){status.textContent="Às segundas o fogo descansa. Escolha outra data.";fData.focus();return}
+      if(!hora){status.textContent="Escolha um horário.";fHora.focus();return}
+      if(!pes){status.textContent="Quantas pessoas vêm?";form.pessoas.focus();return}
+      var dataTxt=pad(dt.getDate())+"/"+pad(dt.getMonth()+1)+"/"+dt.getFullYear()+" ("+dias[dt.getDay()]+")";
+      var pesTxt=pes==="1"?"1 pessoa":(pes==="Mais de 10"?"mais de 10 pessoas":pes+" pessoas");
+      var msg="[Demonstração Brasa & Sal]\nOlá! Gostaria de reservar uma mesa.\n\nNome: "+nome+"\nData: "+dataTxt+"\nHorário: "+hora+"\nPessoas: "+pesTxt;
+      var url="https://wa.me/5527999408858?text="+encodeURIComponent(msg);
+      status.textContent="Abrindo o WhatsApp com o seu pedido…";
+      var w=window.open(url,"_blank");
+      if(w){try{w.opener=null}catch(_){}}else{window.location.href=url}
+    });
+  }catch(err){showAll()}
+})();
+</script>
+</body>
+</html>
