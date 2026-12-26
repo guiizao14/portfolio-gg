@@ -403,11 +403,32 @@ if(mouseFino && !parado && !leve){ cur = {e:$('#cursor'), x:0, y:0, tx:0, ty:0};
 $$('.proj').forEach(function(p){ $$('a', p).forEach(function(a){ a.addEventListener('click', function(){ if(!parado) $('.nav-fr', p).style.viewTransitionName = 'vitrine' }) }) });
 addEventListener('pageshow', function(){ $$('.nav-fr').forEach(function(n){ n.style.viewTransitionName = '' }) });
 
-/* ---------- ligar e pausar o movimento ---------- */
-var guarda = function(v){ try{ localStorage.setItem('movimento', v) }catch(e){} var u = new URL(location.href); u.searchParams.delete('movimento'); history.replaceState(null, '', u); location.reload() }, avisoVisto; try{ avisoVisto = localStorage.getItem('movimento') }catch(e){}
-$('#movim').textContent = parado ? 'Ligar os efeitos' : 'Pausar os efeitos'; $('#movim').onclick = function(){ guarda(parado ? '1' : '0') };
-if(parado && raiz.classList.contains('pediu-menos') && avisoVisto === null) $('#liga').hidden = false;
-$('#ligaSim').onclick = function(){ guarda('1') }; $('#ligaNao').onclick = function(){ $('#liga').hidden = true; try{ localStorage.setItem('movimento', '0') }catch(e){} };
+/* ---------- desligar e religar os efeitos ---------- */
+function trocaEfeitos(){
+  var v = parado ? '1' : '0', u = new URL(location.href), aqui = $$('main > section[id]').filter(function(s){ return s.getBoundingClientRect().top < innerHeight * .4 }).pop();
+  u.hash = ''; u.searchParams.delete('movimento'); try{ localStorage.setItem('efeitos', v); sessionStorage.setItem('trecho', aqui ? aqui.id : 'inicio') }catch(e){ u.searchParams.set('movimento', v) }
+  history.scrollRestoration = 'manual'; history.replaceState(null, '', u); location.reload();
+}
+$$('.efeitos').forEach(function(b){ b.setAttribute('aria-checked', !parado); b.title = parado ? 'Ligar os efeitos' : 'Desligar os efeitos'; b.onclick = function(){ b.setAttribute('aria-checked', parado); setTimeout(trocaEfeitos, 260) } });
+/* a página recarrega e volta para o trecho em que a pessoa estava */
+var trecho = null; try{ trecho = $('#' + (sessionStorage.getItem('trecho') || 'nada')); sessionStorage.removeItem('trecho') }catch(e){}
+function voltaTrecho(){ if(trecho && trecho.id !== 'inicio') trecho.scrollIntoView({behavior:'instant', block:'start'}) }
+addEventListener('load', function(){ voltaTrecho(); setTimeout(function(){ voltaTrecho(); trecho = null; history.scrollRestoration = 'auto' }, 350) });
+['wheel', 'touchstart', 'keydown'].forEach(function(n){ addEventListener(n, function(){ trecho = null; indo = 0 }, {passive:true}) });
+
+/* com as animações do aparelho desligadas o navegador pula seco até a seção: aqui o deslize é nosso */
+var indo = 0;
+function desliza(el){
+  var de = scrollY, t0 = performance.now(), eu = indo = t0, dura = lim(500 + Math.abs(el.getBoundingClientRect().top) / 14, 600, 1300);
+  requestAnimationFrame(function passo(n){
+    if(indo !== eu) return; var f = lim((n - t0) / dura, 0, 1), ate = scrollY + el.getBoundingClientRect().top;
+    scrollTo({top:mix(de, ate, f < .5 ? 4 * f * f * f : 1 - Math.pow(2 - 2 * f, 3) / 2), behavior:'instant'}); if(f < 1) requestAnimationFrame(passo); else indo = 0;
+  });
+}
+if(!parado && matchMedia('(prefers-reduced-motion: reduce)').matches) addEventListener('click', function(e){
+  var a = e.target.closest && e.target.closest('a[href^="#"]'), el = a && a.hash.length > 1 && $(a.hash); if(!el || a.className === 'pular' || e.metaKey || e.ctrlKey || e.shiftKey || e.defaultPrevented) return;
+  e.preventDefault(); history.pushState(null, '', a.hash); el.tabIndex = -1; el.focus({preventScroll:true}); desliza(el);
+});
 
 /* ---------- partida ---------- */
 /* no celular a barra do navegador some e volta o tempo todo: só refaz a conta se a largura mudar */
@@ -415,6 +436,7 @@ var refaz, larg = innerWidth; addEventListener('resize', function(){ if(innerWid
 mede(); if(document.fonts) document.fonts.ready.then(mede);
 raiz.classList.add('pronto');
 if(parado){ addEventListener('scroll', function(){ libera(); cabecalho(scrollY) }, {passive:true}); trilho.classList.add('fechou'); valorEl.textContent = 'R$ 7.400' } else requestAnimationFrame(function(n){ antes = n; volta(n) });
-if(location.hash.length > 1 || scrollY > 40) libera(); else setTimeout(function(){ folga(fatia) }, parado ? 0 : leve ? 700 : 1500);
+if(location.hash.length > 1 || scrollY > 40 || trecho) libera(); voltaTrecho();
+if(!solto) setTimeout(function(){ folga(fatia) }, parado ? 0 : leve ? 700 : 1500);
 if(!parado && !leve) setTimeout(function(){ folga(teceAbertura) }, 250);
 })();

@@ -335,9 +335,16 @@ mark{background:none;color:inherit;border-radius:6px;padding:1px 4px;margin:0 -4
 .previa .m{max-width:94%;font-size:1.02rem}
 .previa .m.novo{animation:chega .45s var(--mola)}
 
-.pe{background:var(--tinta);color:var(--osso);overflow:hidden;padding:clamp(30px,5vw,70px) 0 calc(30px + env(safe-area-inset-bottom))}
+.pe{background:var(--tinta);color:var(--osso);overflow:hidden;padding:clamp(30px,5vw,70px) 0 calc(68px + env(safe-area-inset-bottom))}
 .pe-nome{padding-inline:var(--pad);font-size:16.4vw;font-weight:840;font-stretch:125%;letter-spacing:-.06em;line-height:.95;white-space:nowrap;color:var(--fogo);transform-origin:0 50%}
 .pe-l{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px;margin-top:28px;font-size:.95rem;color:#cbbdc6}
+/* chave dos efeitos: pequena, no canto, sempre à mão (a área de toque é maior que o desenho) */
+.efeitos{position:fixed;left:calc(14px + env(safe-area-inset-left));bottom:calc(14px + env(safe-area-inset-bottom));z-index:80;display:flex;align-items:center;gap:8px;height:32px;padding:0 7px 0 12px;border-radius:999px;background:var(--tinta);color:var(--osso);box-shadow:0 0 0 1px rgba(245,243,248,.22);font-size:.8rem;font-weight:560;line-height:1}
+.efeitos::after{content:"";position:absolute;inset:-7px}
+.efeitos i{position:relative;width:30px;height:18px;border-radius:999px;background:rgba(245,243,248,.32);transition:background .3s}
+.efeitos i::before{content:"";position:absolute;left:3px;top:3px;width:12px;height:12px;border-radius:50%;background:var(--osso);transition:transform .45s var(--mola)}
+.efeitos[aria-checked=true] i{background:var(--lilas)}.efeitos[aria-checked=true] i::before{transform:translateX(12px);background:var(--tinta)}
+html:not(.js) .efeitos{display:none}
 .fab{display:none;position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:80;width:58px;height:58px;border-radius:50%;place-items:center;background:#1fbd5a;color:#fff;box-shadow:0 14px 30px -10px rgba(0,0,0,.6);transition:transform .5s var(--mola),opacity .3s}
 .fab svg{width:30px;height:30px}
 .fab.some{transform:scale(.4);opacity:0;pointer-events:none}
@@ -345,10 +352,6 @@ mark{background:none;color:inherit;border-radius:6px;padding:1px 4px;margin:0 -4
 .cursor span{display:grid;place-items:center;width:112px;height:112px;margin:-56px;border-radius:50%;background:var(--lilas);color:var(--tinta);font-weight:720;transform:scale(.3);transition:transform .5s var(--mola)}
 .cursor.on{opacity:1}.cursor.on span{transform:none}
 
-.liga{position:fixed;z-index:85;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:8px 18px;width:max-content;max-width:calc(100vw - 32px);padding:10px 12px 10px 24px;border-radius:26px;background:var(--lilas);color:var(--tinta);font-weight:560;box-shadow:0 24px 50px -18px rgba(0,0,0,.6)}
-.liga[hidden]{display:none}.liga .btn:hover{color:var(--osso)}.liga .btn::before{background:var(--brasa)}
-.liga-nao,#movim{min-height:44px;padding:0 12px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
-#movim{padding:0;margin-top:-10px;color:var(--osso)}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.55s;animation-timing-function:var(--mola)}
 ::view-transition-group(vitrine){animation-duration:.7s;animation-timing-function:var(--mola)}
 
@@ -367,7 +370,7 @@ mark{background:none;color:inherit;border-radius:6px;padding:1px 4px;margin:0 -4
   .falas li{transform:none}
   html:not(.parado) .falas li:last-child{top:calc(122px - 69svh)}
   .falas h2{font-size:clamp(1.9rem,8.6vw,3rem)}.falas p{margin:12px 0 16px;font-size:1.06rem}
-  .aviso-sim{bottom:calc(12px + env(safe-area-inset-bottom));right:auto;left:var(--pad)}
+  .aviso-sim{bottom:calc(20px + env(safe-area-inset-bottom));right:var(--pad);left:calc(126px + env(safe-area-inset-left));line-height:1.25}
   .fio path,.passa path,.passos path{stroke-width:4}
   .mesa{height:min(560px,68vh)}
   .proj-in{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);gap:22px;padding:80px var(--pad) 0;border-radius:28px 28px 0 0}
@@ -403,7 +406,6 @@ mark{background:none;color:inherit;border-radius:6px;padding:1px 4px;margin:0 -4
   .duv-g h2{position:static}.faq p{padding-right:10px}
   .fab{right:14px}
 }
-@media (max-width:640px){.liga{flex-wrap:wrap;padding:18px 20px}.liga p{width:100%}}
 @media (max-width:420px){.acoes .btn{width:100%}}
 @media (min-width:901px) and (max-height:700px){.abre>p{margin:14px 0 18px}.falas h2{font-size:2.6rem}}
 
@@ -416,7 +418,7 @@ mark{background:none;color:inherit;border-radius:6px;padding:1px 4px;margin:0 -4
 .leve .cursor{display:none}
 .leve .falas li,.leve h1 .l{filter:none!important}
 
-/* sem JavaScript ou com movimento reduzido: tudo parado, visível e em ordem */
+/* sem JavaScript ou com os efeitos desligados no site: tudo parado, visível e em ordem */
 .parado .palco{height:auto}
 .parado .palco-tela{position:relative;height:auto;overflow:hidden;padding:120px 0 60px}
 .parado .abre,.parado .falas,.parado .falas li,.parado .mundo,.parado .aviso-sim{position:relative;inset:auto;transform:none;opacity:1;visibility:visible}
@@ -430,4 +432,4 @@ mark{background:none;color:inherit;border-radius:6px;padding:1px 4px;margin:0 -4
 .parado .aviso-sim{padding:20px var(--pad) 0}
 .parado .proj,.parado .proj:last-child{height:auto;margin:0}.parado .proj-in{position:relative;border-radius:0}
 .parado *{animation:none!important}
-@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+

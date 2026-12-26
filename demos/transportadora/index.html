@@ -233,8 +233,12 @@ h1,h2,h3{font-family:'Inter Tight',Inter,sans-serif;font-weight:600;letter-spaci
 @media (max-height:760px) and (min-width:941px){
   .phone{border-width:4px;border-radius:26px}
 }
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style id="semEfeitos" media="not all">
+/* só vale quando a pessoa desliga os efeitos no site da Vinco Hub */
+*,*::before,*::after{animation:none!important;transition:none!important}
+</style>
+<script>try{window.semEfeitos=localStorage.getItem('efeitos')==='0'}catch(e){}if(window.semEfeitos)document.getElementById('semEfeitos').media='all'</script>
 </head>
 <body class="show-client">
 
@@ -353,7 +357,7 @@ h1,h2,h3{font-family:'Inter Tight',Inter,sans-serif;font-weight:600;letter-spaci
 (function(){
   'use strict';
   var $ = function(id){ return document.getElementById(id) };
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduce = !!window.semEfeitos;
   var narrow = matchMedia('(max-width:940px)');
   var STAGES = [['novo','Com o assistente','Responde na hora e faz as perguntas'],['cotacao','Com o vendedor','Pedido pronto para dar o preço'],['proposta','Proposta enviada','Aguardando o cliente'],['fechado','Fechado','Frete confirmado']];
   var FIELDS = [['origem','Origem'],['destino','Destino'],['carga','Carga'],['peso','Peso'],['quando','Quando']];

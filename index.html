@@ -18,8 +18,9 @@
 <meta property="og:image:alt" content="Do oi ao fechado: site, conversa no WhatsApp e painel de vendas ligados por um fio">
 <meta name="twitter:card" content="summary_large_image">
 <script>
-/* respeita quem desligou as animações no aparelho, mas deixa a pessoa ligar aqui */
-(function(d){ var r = matchMedia('(prefers-reduced-motion: reduce)').matches, e = null, u = /[?&]movimento=([01])/.exec(location.search); try{ if(u) localStorage.setItem('movimento', u[1]); e = localStorage.getItem('movimento') }catch(x){} if(u) e = u[1]; d.classList.add('js'); if(r) d.classList.add('pediu-menos'); if(e === '1' || (e !== '0' && !r)) d.classList.remove('parado');
+/* efeitos sempre ligados; só ficam parados se a pessoa desligar aqui no site */
+(function(d){ var e = null, u = /[?&]movimento=([01])/.exec(location.search); try{ if(u) localStorage.setItem('efeitos', u[1]); e = localStorage.getItem('efeitos') }catch(x){} if(u) e = u[1]; d.classList.add('js');
+if(e !== '0') d.classList.remove('parado'); else ['pageswap', 'pagereveal'].forEach(function(n){ addEventListener(n, function(v){ if(v.viewTransition) v.viewTransition.skipTransition() }) });
 /* aparelho modesto ou internet econômica já entra no modo leve */
 var n = navigator, c = n.connection || {}, m = n.deviceMemory || 8, k = n.hardwareConcurrency || 8, l = m <= 2 || (m <= 4 && k <= 8) || k <= 2 || c.saveData || /2g|3g/.test(c.effectiveType || ''), f = /[?&]leve=([01])/.exec(location.search); try{ if(sessionStorage.getItem('leve')) l = true }catch(x){} if(f) l = f[1] === '1'; if(l) d.classList.add('leve') })(document.documentElement);
 </script>
@@ -317,11 +318,11 @@ var n = navigator, c = n.connection || {}, m = n.deviceMemory || 8, k = n.hardwa
 
 <footer class="pe" data-tom="osso">
   <div class="pe-nome" id="peNome" aria-hidden="true">Vinco Hub</div>
-  <div class="cx pe-l"><span>© 2026 Vinco Hub. Site, WhatsApp e CRM no mesmo fio.</span><span>Fotos: Pexels. Demonstrações com empresas e dados fictícios.</span><button type="button" id="movim">Pausar os efeitos</button></div>
+  <div class="cx pe-l"><span>© 2026 Vinco Hub. Site, WhatsApp e CRM no mesmo fio.</span><span>Fotos: Pexels. Demonstrações com empresas e dados fictícios.</span></div>
 </footer>
 
+<button class="efeitos" type="button" role="switch" aria-checked="true">Efeitos<i></i></button>
 <a class="fab" id="fab" data-wa="Olá! Vim pelo site da Vinco Hub." href="https://wa.me/5527999408858" target="_blank" rel="noopener" aria-label="Chamar no WhatsApp"><svg><use href="#i-zap"/></svg></a>
-<div class="liga" id="liga" role="region" aria-label="Movimento da página" hidden><p>As animações deste aparelho estão desligadas. Quer ver o site com movimento?</p><button class="btn" type="button" id="ligaSim">Ligar os efeitos</button><button type="button" class="liga-nao" id="ligaNao">Agora não</button></div>
 <div class="cursor" id="cursor" aria-hidden="true"><span>Abrir site</span></div>
 <script src="assets/vinco.js" defer></script>
 </body>
