@@ -1,0 +1,791 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Demonstração: site, chat e CRM de transportadora — Vinco Hub</title>
+<meta name="description" content="Simulação de atendimento para transportadora: o cliente pede a cotação no chat e o pedido aparece no painel.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f6f3ee">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<!--
+  Demonstração sem servidor e sem IA: as respostas são roteirizadas e tudo some ao recarregar.
+  Para apresentar com o nome do cliente: index.html?empresa=Nome%20da%20Empresa
+-->
+<style>
+:root{
+  --bg:#f6f3ee;--surface:#fff;--surface-2:#efebe4;--ink:#121212;--ink-2:#55534e;--ink-3:#6b6862;--line:#e2ddd4;
+  --acc:#d4400a;--acc-soft:#ffe9df;--ok:#14784a;--ok-soft:#e3f4ea;
+  --co:#12343b;--co-2:#1c4a54;--co-acc:#f2b705;
+  --shadow:0 1px 2px rgba(0,0,0,.05),0 8px 24px -8px rgba(0,0,0,.12);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{font:400 15px/1.5 Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:'Inter Tight',Inter,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.12}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--ink);color:#fff;font-weight:500;white-space:nowrap;transition:background .2s,transform .2s var(--ease)}
+.btn:active{transform:scale(.98)}
+.btn.line{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.btn.line:hover{border-color:var(--ink)}
+.btn:disabled{background:var(--surface-2);color:var(--ink-3);cursor:not-allowed;transform:none}
+.field{width:100%;height:44px;padding:0 14px;border:1px solid #cfc8bc;border-radius:12px;background:var(--surface);font-size:16px}
+.field::placeholder{color:var(--ink-3)}
+
+/* barra da apresentação */
+.top{flex:none;display:flex;align-items:center;gap:12px 18px;padding:10px clamp(14px,2vw,28px);border-bottom:1px solid var(--line)}
+.back{display:inline-flex;align-items:center;gap:10px;min-height:44px;font:700 1.05rem 'Inter Tight',sans-serif;letter-spacing:-.02em}
+.back i{width:28px;height:28px;border-radius:8px;background:var(--ink);display:grid;place-items:center}
+.back svg{width:17px;height:17px}
+.sim{font-size:.88rem;color:var(--ink-2)}
+.sim b{font-weight:600;color:var(--ink)}
+.top .sp{flex:1}
+.top .btn{min-height:40px;padding:0 15px;font-size:.9rem}
+.pers{position:relative}
+.pers summary{list-style:none;cursor:pointer}
+.pers summary::-webkit-details-marker{display:none}
+.pers form{position:absolute;right:0;top:calc(100% + 8px);z-index:40;width:min(320px,calc(100vw - 28px));padding:18px;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.pers label{display:block;font-weight:600;margin-bottom:6px}
+.pers p{font-size:.86rem;color:var(--ink-2);margin:8px 0 14px}
+.pers .btn{width:100%}
+
+/* roteiro */
+.guide{flex:none;display:flex;gap:8px;list-style:none;padding:12px clamp(14px,2vw,28px) 0}
+.guide li{flex:1;display:flex;align-items:center;gap:10px;padding:9px 14px;border-radius:12px;font-size:.9rem;line-height:1.3;color:var(--ink-3)}
+.guide .n{flex:none;width:24px;height:24px;border-radius:50%;border:1px solid #cfc8bc;display:grid;place-items:center;font-size:.8rem;font-weight:600}
+.guide li.now{background:var(--acc-soft);color:#7a2a08;font-weight:500}
+.guide li.now .n{background:var(--acc);border-color:var(--acc);color:#fff}
+.guide li.done .n{background:var(--ok);border-color:var(--ok);color:#fff}
+
+/* palco */
+.switch{display:none}
+.stage{flex:1;min-height:0;display:grid;grid-template-columns:minmax(330px,390px) minmax(0,1fr);gap:clamp(16px,2vw,32px);padding:12px clamp(14px,2vw,28px) 18px}
+.pane{min-height:0;display:flex;flex-direction:column}
+.pane>h2{flex:none;font-size:1rem;letter-spacing:-.01em;margin:4px 2px 10px}
+.pane>h2 span{font:400 .88rem Inter,sans-serif;letter-spacing:0;color:var(--ink-2);margin-left:6px}
+
+/* celular do cliente */
+.phone{flex:1;min-height:0;position:relative;overflow:hidden;background:var(--surface);border:7px solid #1b1b1b;border-radius:34px}
+.view{position:absolute;inset:0;display:flex;flex-direction:column;transition:transform .4s var(--ease),visibility .4s}
+.view.chat{transform:translateX(100%);visibility:hidden}
+.in-chat .view.chat{transform:none;visibility:visible}
+.in-chat .view.site{transform:translateX(-22%);visibility:hidden}
+
+.site{background:#f4f6f5;overflow-y:auto;scrollbar-width:none}
+.log,.board,.sheet-body,.talk{scrollbar-width:thin;scrollbar-color:#bdb6a9 transparent}
+.site .bar{display:flex;align-items:center;gap:10px;padding:14px 18px;background:var(--co);color:#fff;font:700 1rem 'Inter Tight',sans-serif;overflow-wrap:anywhere}
+.site .bar::before{content:"";flex:none;width:22px;height:14px;background:linear-gradient(var(--co-acc),var(--co-acc)) 0 0/100% 4px no-repeat,linear-gradient(var(--co-acc),var(--co-acc)) 0 100%/60% 4px no-repeat}
+.site .hero{background:var(--co);color:#fff}
+.site .hero img{display:block;width:100%;height:clamp(130px,24vh,220px);object-fit:cover;object-position:center 60%}
+.site .hero div{padding:22px 18px 26px}
+.site h1{font-size:1.75rem;margin-bottom:10px;text-wrap:balance}
+.site .hero p{color:#cfdcdd;margin-bottom:18px}
+.quote{width:100%;min-height:50px;border-radius:10px;background:var(--co-acc);color:#1d1a05;font-weight:600;font-size:1rem}
+.quote:hover{background:#ffc928}
+.site ul{list-style:none;padding:8px 18px 22px}
+.site li{padding:14px 0;border-bottom:1px solid #dbe1df}
+.site li:last-child{border:0}
+.site li b{display:block;font-weight:600}
+.site li span{color:#4c5a5c;font-size:.92rem}
+
+.chat-top{flex:none;display:flex;align-items:center;gap:8px;padding:8px 12px 8px 4px;background:#0b5c4c;color:#fff}
+.chat-top button{width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
+.chat-top button:focus-visible{outline-color:#fff;outline-offset:-4px}
+.chat-top svg{width:22px;height:22px}
+.chat-top b{display:block;font-weight:600;line-height:1.25;overflow-wrap:anywhere}
+.chat-top small{font-size:.8rem;color:#d3ebe4}
+.log{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:7px;padding:14px 12px;background:#efe8de}
+.log::before{content:"";margin-top:auto}
+.msg{max-width:84%;padding:8px 12px;border-radius:12px;font-size:.93rem;line-height:1.42;white-space:pre-line;overflow-wrap:anywhere;box-shadow:0 1px 1px rgba(0,0,0,.06);animation:in .35s var(--ease) both}
+.msg.bot,.msg.team{background:#fff;align-self:flex-start;border-top-left-radius:4px}
+.msg.user{background:#d9fdd3;align-self:flex-end;border-top-right-radius:4px}
+.msg small{display:block;font-size:.78rem;font-weight:600;color:#b83608;margin-bottom:1px}
+.msg.team small{color:#0b5c4c}
+.log .note{align-self:center;max-width:92%;margin:6px 0;padding:6px 12px;border-radius:10px;background:#fdf6e3;color:#5b4a1c;font-size:.82rem;line-height:1.4;text-align:center;text-wrap:balance}
+.typing{display:flex;gap:4px;align-self:flex-start;padding:12px 14px;background:#fff;border-radius:12px;border-top-left-radius:4px}
+.typing i{width:6px;height:6px;border-radius:50%;background:#8b8a85;animation:dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes dot{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+.quick{flex:none;display:flex;flex-wrap:wrap;gap:8px;padding:0 12px 10px;background:#efe8de}
+.quick:empty{display:none}
+.quick button{min-height:40px;padding:0 14px;border-radius:999px;background:#fff;border:1px solid #0b5c4c;color:#0b5c4c;font-weight:500;font-size:.9rem}
+.quick button:hover{background:#0b5c4c;color:#fff}
+.send{flex:none;display:flex;gap:8px;padding:10px 12px;background:#f7f4ef}
+.send .field{border-radius:999px;border-color:transparent;height:46px}
+.send button{flex:none;width:46px;height:46px;border-radius:50%;background:#0b5c4c;color:#fff;display:grid;place-items:center}
+.send svg{width:20px;height:20px}
+
+/* painel do dono */
+.crm{flex:1;min-height:0;position:relative;overflow:hidden;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:18px}
+.crm-top{flex:none;display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 34px;padding:18px 20px 16px;border-bottom:1px solid var(--line)}
+.crm-top h3{flex:1 1 200px;font-size:1.25rem;align-self:center;overflow-wrap:anywhere}
+.stats{display:flex;flex-wrap:wrap;gap:10px 30px}
+.stats dt{font-size:.82rem;color:var(--ink-2)}
+.stats dd{font:600 1.2rem 'Inter Tight',sans-serif;font-variant-numeric:tabular-nums}
+.board{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(4,minmax(168px,1fr));gap:12px;padding:16px 20px 20px;align-items:start}
+.col{background:var(--bg);border-radius:14px;padding:12px 10px 10px;min-height:150px}
+.col.bot{background:var(--acc-soft)}
+.col.bot h4,.col.bot h4 span,.col.bot .d{color:#7a2a08}
+.col h4{display:flex;justify-content:space-between;font-size:.92rem;font-weight:600;margin:0 4px 2px}
+.col .d{font-size:.82rem;line-height:1.35;color:var(--ink-2);margin:0 4px 11px}
+.col h4 span{color:var(--ink-2);font-weight:500;font-variant-numeric:tabular-nums}
+.lead{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:11px;padding:11px 12px;margin-bottom:8px;transition:border-color .2s,box-shadow .2s}
+.lead:hover{border-color:var(--ink)}
+.lead b{display:block;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.lead .r,.lead .m{display:block;font-size:.86rem;color:var(--ink-2);line-height:1.4;overflow-wrap:anywhere}
+.lead .m{font-size:.8rem;color:var(--ink-3);margin-top:5px}
+.lead .v{display:block;font-weight:600;color:var(--ok);margin-top:4px;font-variant-numeric:tabular-nums}
+.lead.live{border-color:var(--ink)}
+.lead.flash{animation:flash 1.3s var(--ease)}
+@keyframes flash{0%{background:#ffd9c7;box-shadow:0 0 0 5px rgba(212,64,10,.16)}100%{background:#fff;box-shadow:0 0 0 0 transparent}}
+.tag{display:inline-block;margin:7px 5px 0 0;padding:2px 9px;border-radius:999px;font-size:.78rem;font-weight:600;background:var(--surface-2);color:var(--ink-2)}
+.tag.hot{background:var(--acc-soft);color:#8f2d06}
+.tag.live{background:var(--ink);color:#fff}
+.tag.ok{background:var(--ok-soft);color:#0e5a37}
+.none{font-size:.86rem;color:var(--ink-3);padding:4px}
+
+/* ficha do pedido */
+.sheet{position:absolute;inset:0 0 0 auto;width:min(420px,100%);z-index:10;display:flex;flex-direction:column;background:var(--surface);border-left:1px solid var(--line);box-shadow:-18px 0 40px -24px rgba(0,0,0,.4);transform:translateX(104%);visibility:hidden;transition:transform .35s var(--ease),visibility .35s}
+.sheet.open{transform:none;visibility:visible}
+.sheet-top{flex:none;display:flex;align-items:flex-start;gap:10px;padding:16px 12px 12px 20px;border-bottom:1px solid var(--line)}
+.sheet-top div{flex:1;min-width:0}
+.sheet-top h3{font-size:1.25rem;overflow-wrap:anywhere}
+.sheet-top button{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+.sheet-top button:hover{background:var(--surface-2)}
+.sheet-top svg{width:20px;height:20px}
+.sheet-body{flex:1;min-height:0;overflow-y:auto;padding:16px 20px 22px}
+.sheet dl{display:grid;grid-template-columns:auto 1fr;gap:7px 18px;margin-bottom:18px}
+.sheet dt{color:var(--ink-2)}
+.sheet dd{font-weight:500;overflow-wrap:anywhere}
+.sheet dd.wait{color:var(--ink-3);font-weight:400}
+.box{border-top:1px solid var(--line);padding:16px 0}
+.box>label,.box>h4{display:block;font-weight:600;font-size:.95rem;margin-bottom:8px}
+.row{display:flex;gap:8px}
+.row .field{flex:1;min-width:0}
+.hint{font-size:.86rem;color:var(--ink-2);margin-top:8px}
+.hint.err{color:#a3230a}
+.talk{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;padding:12px;border-radius:14px;background:var(--bg);max-height:270px;overflow-y:auto}
+.talk p{font-size:.9rem;line-height:1.42;white-space:pre-line;overflow-wrap:anywhere}
+.talk p b{font-weight:600}
+.close-box{margin-bottom:16px;padding:14px 16px;border-radius:14px;background:var(--ok-soft)}
+.close-box p{font-weight:600;margin-bottom:10px}
+.close-box .btn{width:100%;background:var(--ok)}
+.text-btn{min-height:44px;font-weight:500;text-decoration:underline;text-underline-offset:3px}
+
+/* aviso */
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:14px;max-width:calc(100vw - 28px);padding:10px 12px 10px 18px;border-radius:16px;background:var(--ink);color:#fff;box-shadow:0 16px 40px -14px rgba(0,0,0,.5);opacity:0;visibility:hidden;transform:translate(-50%,14px);transition:.35s var(--ease)}
+.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.toast button{min-height:40px;padding:0 14px;border-radius:10px;background:#33312e;font-weight:500;white-space:nowrap}
+.toast button:focus-visible{outline-color:#fff}
+
+@media (max-width:1180px){
+  .guide li:not(.now){flex:0 0 auto;padding:9px 4px}
+  .guide li:not(.now) .t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+@media (max-width:940px){
+  .top{padding-block:6px;gap:8px}
+  .sim span{display:none}
+  .top .btn{padding:0 12px}
+  .guide{padding-top:8px}
+  .switch{flex:none;display:flex;gap:4px;margin:8px 14px 0;padding:4px;border-radius:999px;background:var(--surface-2)}
+  .switch button{flex:1;min-height:44px;border-radius:999px;font-weight:500;color:var(--ink-2)}
+  .switch button[aria-pressed=true]{background:var(--ink);color:#fff}
+  .switch .badge{display:inline-grid;place-items:center;min-width:20px;height:20px;margin-left:7px;padding:0 6px;border-radius:999px;background:var(--acc);color:#fff;font-size:.76rem;font-weight:600}
+  .stage{display:block;position:relative;padding:8px 14px calc(12px + env(safe-area-inset-bottom))}
+  .pane{height:100%}
+  .pane>h2{display:none}
+  .show-client .pane.owner,.show-owner .pane.client{display:none}
+  .phone{border-width:1px;border-color:var(--line);border-radius:20px}
+  .board{grid-template-columns:repeat(4,minmax(230px,1fr));padding:14px;scroll-snap-type:x proximity}
+  .col{scroll-snap-align:start;scroll-margin-left:14px}
+  .crm-top{padding:14px 16px}
+  .crm-top h3{flex-basis:100%}
+  .stats{display:grid;grid-template-columns:repeat(2,auto);justify-content:start;gap:8px 40px}
+  .toast{left:12px;right:12px;top:calc(8px + env(safe-area-inset-top));bottom:auto;max-width:none;justify-content:space-between;transform:translateY(-14px)}
+  .toast.show{transform:none}
+  .stats dd{font-size:1.05rem}
+  .sheet{border-left:0}
+}
+@media (max-width:480px){
+  .top{position:relative}
+  .pers{position:static}
+  .pers form{left:14px;right:14px;width:auto;top:calc(100% + 6px)}
+  .back span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+@media (max-height:760px) and (min-width:941px){
+  .phone{border-width:4px;border-radius:26px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="show-client">
+
+<header class="top">
+  <a class="back" href="../../index.html" aria-label="Voltar para a Vinco Hub"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6l7 12 7-12"/></svg></i><span>Vinco Hub</span></a>
+  <p class="sim"><b>Simulação.</b> <span>Empresa e dados fictícios, respostas prontas. Nada é enviado.</span></p>
+  <span class="sp"></span>
+  <details class="pers" id="pers">
+    <summary class="btn line">Trocar nome</summary>
+    <form id="coForm">
+      <label for="coInput">Nome da empresa na tela</label>
+      <input class="field" id="coInput" maxlength="32" autocomplete="off">
+      <p>Aparece no site, no chat e no painel. Só muda nesta tela.</p>
+      <button class="btn">Aplicar nome</button>
+    </form>
+  </details>
+  <button class="btn line" id="reset" type="button">Recomeçar</button>
+</header>
+
+<ol class="guide" id="guide" aria-label="Roteiro da demonstração">
+  <li><span class="n">1</span><span class="t">No site, toque em Cotar frete</span></li>
+  <li><span class="n">2</span><span class="t">Responda o assistente como cliente</span></li>
+  <li><span class="n">3</span><span class="t">No painel, abra e mande o valor</span></li>
+  <li><span class="n">4</span><span class="t">Aceite no chat e feche no painel</span></li>
+</ol>
+
+<div class="switch" role="group" aria-label="Escolher a tela">
+  <button type="button" data-show="client" aria-pressed="true">Celular do cliente</button>
+  <button type="button" data-show="owner" aria-pressed="false">Seu painel<span class="badge" id="badge" hidden></span></button>
+</div>
+
+<main class="stage">
+  <section class="pane client" aria-labelledby="hClient">
+    <h2 id="hClient">Celular do cliente <span>site e chat</span></h2>
+    <div class="phone" id="phone">
+      <div class="view site" id="siteView">
+        <div class="bar"><span data-co></span></div>
+        <div class="hero">
+          <img src="https://images.pexels.com/photos/2199293/pexels-photo-2199293.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Caminhões parados à beira de uma estrada">
+          <div>
+            <h1>Sua carga na estrada, sem você correr atrás de resposta</h1>
+            <p>Peça a cotação agora e receba o valor pelo chat.</p>
+            <button class="quote" type="button" id="openChat">Cotar frete</button>
+          </div>
+        </div>
+        <ul>
+          <li><b>Carga fechada e fracionada</b><span>De um palete ao caminhão inteiro.</span></li>
+          <li><b>Rastreio pelo chat</b><span>Mande o código e veja onde a carga está.</span></li>
+          <li><b>Seguro em todas as viagens</b><span>O valor da nota entra na apólice.</span></li>
+        </ul>
+      </div>
+      <div class="view chat" id="chatView">
+        <div class="chat-top">
+          <button type="button" id="backSite" aria-label="Voltar para o site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <span><b data-co></b><small id="who">Assistente automático</small></span>
+        </div>
+        <div class="log" id="log" role="log" aria-label="Conversa" tabindex="0"></div>
+        <div class="quick" id="quick" aria-label="Respostas rápidas"></div>
+        <form class="send" id="sendForm">
+          <input class="field" id="text" maxlength="300" autocomplete="off" placeholder="Escreva como cliente" aria-label="Mensagem do cliente">
+          <button aria-label="Enviar mensagem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="pane owner" aria-labelledby="hOwner">
+    <h2 id="hOwner">Seu painel <span>o que você e o comercial veem</span></h2>
+    <div class="crm">
+      <div class="crm-top">
+        <h3 data-co></h3>
+        <dl class="stats">
+          <div><dt>Contatos</dt><dd id="sAll"></dd></div>
+          <div><dt>Com o vendedor</dt><dd id="sWait"></dd></div>
+          <div><dt>Em proposta</dt><dd id="sProp"></dd></div>
+          <div><dt>Fechado</dt><dd id="sWon"></dd></div>
+        </dl>
+      </div>
+      <div class="board" id="board"></div>
+
+      <aside class="sheet" id="sheet" role="dialog" aria-labelledby="shName">
+        <div class="sheet-top">
+          <div><h3 id="shName"></h3><span id="shTags"></span></div>
+          <button type="button" id="shClose" aria-label="Fechar pedido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        </div>
+        <div class="sheet-body">
+          <div class="close-box" id="closeBox" hidden><p>O cliente aceitou a proposta.</p><button class="btn" type="button" id="closeBtn">Confirmar e fechar o frete</button></div>
+          <dl id="shData"></dl>
+          <form class="box" id="priceForm" novalidate>
+            <label for="price">Valor do frete (R$)</label>
+            <div class="row"><input class="field" id="price" inputmode="decimal" autocomplete="off" placeholder="Ex.: 4.800"><button class="btn" id="priceBtn">Enviar proposta</button></div>
+            <p class="hint" id="priceHint" role="status"></p>
+          </form>
+          <div class="box">
+            <h4>Conversa</h4>
+            <div class="talk" id="shTalk" tabindex="0" aria-label="Conversa com o cliente"></div>
+            <form id="teamForm">
+              <div class="row"><input class="field" id="teamText" maxlength="300" autocomplete="off" placeholder="Responder como vendedor" aria-label="Responder como vendedor"><button class="btn line">Enviar</button></div>
+              <p class="hint" id="teamHint"></p>
+              <button class="text-btn" type="button" id="resume" hidden>Devolver a conversa para o assistente</button>
+            </form>
+          </div>
+          <div class="box">
+            <label for="stageSel">Etapa</label>
+            <select class="field" id="stageSel"></select>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status"><span></span><button type="button" hidden></button></div>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(id){ return document.getElementById(id) };
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var narrow = matchMedia('(max-width:940px)');
+  var STAGES = [['novo','Com o assistente','Responde na hora e faz as perguntas'],['cotacao','Com o vendedor','Pedido pronto para dar o preço'],['proposta','Proposta enviada','Aguardando o cliente'],['fechado','Fechado','Frete confirmado']];
+  var FIELDS = [['origem','Origem'],['destino','Destino'],['carga','Carga'],['peso','Peso'],['quando','Quando']];
+  var ORDER = ['origem','destino','carga','peso','quando','nome'];
+  var SELLER = 'Bruno';
+  var IDLE = 40000; /* tempo da retomada automática nesta simulação */
+  var MENU = ['Cotar um frete','Rastrear carga','Falar com o vendedor'];
+
+  /* ---------- texto ---------- */
+  var norm = function(s){ return s.normalize('NFC').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'') };
+  var cap = function(s){ return s.charAt(0).toUpperCase() + s.slice(1) };
+  var title = function(s){ return s.toLowerCase().split(/\s+/).map(function(w){ return /^(de|do|da|dos|das|e)$/.test(w) ? w : cap(w) }).join(' ') };
+  var brl = function(v){ return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',minimumFractionDigits:v%1?2:0,maximumFractionDigits:2}) };
+  function money(raw){
+    var s = raw.replace(/r\$|\s/gi,'');
+    if(!/^[\d.,]+$/.test(s)) return NaN;
+    if(s.indexOf(',') > -1) s = s.replace(/\./g,'').replace(',','.');
+    else if(/^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g,'');
+    return /^\d+(\.\d{1,2})?$/.test(s) ? parseFloat(s) : NaN;
+  }
+
+  /* ---------- entender o que o cliente escreveu ---------- */
+  var CITIES = ('Rio de Janeiro|São José do Rio Preto|São José dos Campos|São Bernardo do Campo|Aparecida de Goiânia|Feira de Santana|Juiz de Fora|Foz do Iguaçu|Luís Eduardo Magalhães|Vitória da Conquista|Campina Grande|Campo Grande|Belo Horizonte|Porto Alegre|Porto Velho|Porto Nacional|Boa Vista|Rio Branco|Rio Verde|Ribeirão Preto|Caxias do Sul|Ponta Grossa|Três Lagoas|Lucas do Rio Verde|Primavera do Leste|Caldas Novas|São Paulo|São Luís|Santo André|João Pessoa|Goiânia|Anápolis|Jataí|Catalão|Itumbiara|Cristalina|Formosa|Luziânia|Mineiros|Brasília|Salvador|Barreiras|Ilhéus|Camaçari|Recife|Fortaleza|Natal|Maceió|Aracaju|Teresina|Belém|Manaus|Macapá|Palmas|Araguaína|Gurupi|Cuiabá|Rondonópolis|Sinop|Sorriso|Dourados|Curitiba|Londrina|Maringá|Cascavel|Paranaguá|Florianópolis|Joinville|Itajaí|Blumenau|Chapecó|Pelotas|Santos|Campinas|Sorocaba|Bauru|Guarulhos|Osasco|Jundiaí|Piracicaba|Uberlândia|Uberaba|Betim|Contagem|Montes Claros|Unaí|Vitória|Vila Velha|Serra|Petrolina|Imperatriz').split('|').sort(function(a,b){ return b.length - a.length });
+  var CARGO = [[/\bsoja\b/,'Soja'],[/\bmilho\b/,'Milho'],[/\bgraos?\b/,'Grãos'],[/\b(fertilizantes?|adubo)\b/,'Fertilizante'],[/\bcimento\b/,'Cimento'],[/\b(maquinas?|equipamentos?|trator(es)?)\b/,'Máquinas'],[/\bmoveis\b/,'Móveis'],[/\bmudanca\b/,'Mudança'],[/\b(eletronicos?|eletrodomesticos?)\b/,'Eletrônicos'],[/\balimentos?\b/,'Alimentos'],[/\bbebidas?\b/,'Bebidas'],[/\b(pal+etes?|paletizad[ao])\b/,'Carga em paletes'],[/\b(tijolos?|pisos?|telhas?)\b/,'Material de construção'],[/\b(caixas?|caixaria)\b/,'Caixas'],[/\b(racao)\b/,'Ração'],[/\b(algodao)\b/,'Algodão']];
+  var WHEN = [[/\burgente\b/,'Urgente',1],[/\bhoje\b/,'Hoje',1],[/\bamanha\b/,'Amanhã',1],[/\b(ess|est)a semana\b/,'Esta semana',1],[/\b(semana que vem|proxima semana)\b/,'Próxima semana'],[/\b(mes que vem|proximo mes)\b/,'Próximo mês'],[/\bdia (\d{1,2})\b/,'Dia $1'],[/\b(so )?pesquisando\b/,'Só pesquisando']];
+  function parse(text){
+    var raw = text.normalize('NFC'), n = norm(raw), out = {}, loose = [], hits = [], mask = n;
+    CITIES.forEach(function(c){
+      var m = new RegExp('(^|[^a-z])(' + norm(c) + ')(?![a-z])').exec(mask);
+      if(m){ var at = m.index + m[1].length; hits.push({c:c, at:at}); mask = mask.slice(0,at) + '#'.repeat(c.length) + mask.slice(at + c.length); }
+    });
+    hits.sort(function(a,b){ return a.at - b.at }).forEach(function(h, i){
+      var before = n.slice(0,h.at), next = hits[i + 1];
+      /* "X para Y", sem o "de" na frente */
+      if(!out.origem && next && /^\s*(para|pra|pro|ate)\s+([oa]\s+)?$/.test(n.slice(h.at + h.c.length, next.at))){ out.origem = h.c; return }
+      if(/(para|pra|pro|ate|destino|entregar em)\s*:?\s*([oa]\s+)?$/.test(before) && !out.destino) out.destino = h.c;
+      else if(/(^|\s)(de|do|da|desde|origem|retirar em|coletar em)\s*:?\s*$/.test(before) && !out.origem) out.origem = h.c;
+      else loose.push(h.c);
+    });
+    /* cidades fora da lista: "de X para Y" */
+    if(!out.origem || !out.destino){
+      var m = /(?:^|\s)(?:de|do|da)\s+([a-z' -]{3,40}?)\s+(?:para|pra|pro|ate)\s+(?:[oa]\s+)?([a-z' -]{3,30}?)(?=\s*(?:[,.;?!]|\d|$)|\s+(?:com|de|hoje|amanha|essa|esta|semana|na|no|urgente)\b)/.exec(n);
+      if(m){
+        var iA = n.indexOf(m[1], m.index), iB = n.indexOf(m[2], iA + m[1].length), a = raw.substr(iA, m[1].length), b = raw.substr(iB, m[2].length);
+        var isCargo = function(s){ return CARGO.some(function(c){ return c[0].test(norm(s)) }) };
+        var parts = a.split(/\s+d[eoa]\s+/i);
+        while(parts.length && isCargo(parts[0])) parts.shift();
+        a = parts.join(' de ');
+        if(!out.origem && a && !loose.length) out.origem = title(a);
+        if(!out.destino && !loose.length) out.destino = title(b);
+      }
+    }
+    out.loose = loose;
+    CARGO.some(function(c){ if(c[0].test(n)){ out.carga = c[1]; return true } });
+    var w = /(\d+(?:[.,]\d+)?)\s*(toneladas?|tons?|t|kg|quilos?|kilos?)\b/.exec(n);
+    if(w) out.peso = w[1].replace('.',',').replace(/,(\d{3})$/,'.$1') + (/^(k|q)/.test(w[2]) ? ' kg' : ' t');
+    WHEN.some(function(q){ var x = q[0].exec(n); if(x){ out.quando = q[1].replace('$1', x[1]); return true } });
+    return out;
+  }
+  var isHot = function(w){ return WHEN.some(function(q){ return q[2] && q[1] === w }) };
+
+  var day = function(add){ var d = new Date(); d.setDate(d.getDate() + add); return d.toLocaleDateString('pt-BR',{weekday:'long'}) };
+  var FAQ = [
+    [/segur/,'Sim, toda viagem vai com seguro. O valor da nota fiscal entra na apólice antes de o caminhão sair.'],
+    [/prazo|demora|quanto tempo|quantos dias/,'Depende da distância. Até 500 km costuma chegar em 1 ou 2 dias. Acima disso, o prazo exato vai junto com a cotação.'],
+    [/pagamento|pagar|boleto|pix|parcel|faturad/,'Aceitamos Pix e boleto. Empresas com cadastro podem faturar em 28 dias.'],
+    [/horario|que horas|abre|fecha a|sabado|domingo/,'O comercial atende de segunda a sexta, das 8h às 18h. Por aqui eu respondo a qualquer hora.'],
+    [/(que|quais) tipos?|tipos? de carga|o que voces (levam|transportam)/,'Levamos grãos, carga em paletes, máquinas, móveis e material de construção. Não levamos animais nem produtos perigosos.'],
+    [/atende[mn]?\b|regiao|regioes|quais (estados|cidades)/,'Atendemos o Brasil inteiro, com mais saídas do Centro-Oeste para o Sudeste e o Nordeste.']
+  ];
+  var TRACK = {
+    '1042': function(){ return 'A carga TR-1042 está em trânsito. Saiu de Goiânia e a previsão de entrega em Salvador é ' + day(2) + '.' },
+    '2087': function(){ return 'A carga TR-2087 já foi entregue em Santos, hoje às 9h40. O comprovante está com o vendedor.' }
+  };
+  var ASK = {
+    origem:['De qual cidade sai a carga?',[]],
+    destino:['E vai para qual cidade?',[]],
+    carga:['O que vai ser transportado?',['Grãos','Carga em paletes','Máquinas','Móveis']],
+    peso:['Qual é o peso, mais ou menos?',['Até 1 t','De 1 a 12 t','Mais de 12 t','Não sei']],
+    quando:['Para quando você precisa?',['Esta semana','Próxima semana','Só pesquisando']],
+    nome:['Para terminar, qual é o seu nome?',[]]
+  };
+
+  /* ---------- estado ---------- */
+  var DEFAULT = 'Transportadora Exemplo';
+  var company = (new URLSearchParams(location.search).get('empresa') || '').trim().slice(0,32) || DEFAULT;
+  var S, epoch = 0, uid = 100, unseen = 0, openId = null, lastFocus = null;
+  function seeds(){
+    return [
+      {id:1,stage:'novo',nome:'Renata Prates',src:'WhatsApp',ago:'há 18 min',note:'Perguntou sobre seguro',log:[['user','Bom dia! O frete de vocês já vai com seguro?'],['bot','Sim, toda viagem vai com seguro. Quer cotar um frete?'],['user','Vou ver o peso certinho e já volto']]},
+      {id:2,stage:'cotacao',nome:'Elias Moura',src:'Site',ago:'há 1 h',origem:'Rio Verde',destino:'Santos',carga:'Soja',peso:'32 t',quando:'Próxima semana',log:[['user','Quero cotar soja de Rio Verde para Santos, 32 toneladas'],['bot','Anotado. Para quando você precisa?'],['user','Semana que vem'],['bot','Pronto, Elias! Passei tudo para o vendedor.']]},
+      {id:3,stage:'cotacao',nome:'Ipê Branco Materiais',src:'WhatsApp',ago:'há 2 h',origem:'Anápolis',destino:'Brasília',carga:'Cimento',peso:'14 t',quando:'Esta semana',log:[['user','Preciso levar 14 t de cimento de Anápolis para Brasília ainda essa semana'],['bot','Pronto! Passei tudo para o vendedor.']]},
+      {id:4,stage:'proposta',nome:'Márcia Teles',src:'WhatsApp',ago:'ontem',origem:'Uberlândia',destino:'Campinas',carga:'Móveis',peso:'3 t',quando:'Próxima semana',valor:2300,log:[['team','Sua cotação ficou pronta: R$ 2.300.'],['user','Vou confirmar com meu sócio e te falo']]},
+      {id:5,stage:'fechado',nome:'Agro Vale do Sol',src:'Site',ago:'ontem',origem:'Jataí',destino:'Paranaguá',carga:'Milho',peso:'30 t',quando:'Esta semana',valor:8700,log:[['team','Sua cotação ficou pronta: R$ 8.700.'],['user','Fechado, pode agendar']]}
+    ];
+  }
+  function fresh(){ return {leads:seeds(), lead:null, msgs:[], out:[], busy:false, mode:null, ask:null, misses:0, human:false, deal:null, step:0} }
+
+  /* ---------- conversa ---------- */
+  function newLead(nome){
+    var l = {id:++uid, live:true, stage:'novo', nome:nome||'', src:'Site', ago:'agora', at:Date.now()};
+    S.leads.unshift(l); S.lead = l; return l;
+  }
+  function say(text, quick){ S.out.push({t:text, q:quick||[]}); pump() }
+  function note(text, quick){ S.out.push({t:text, q:quick||[], note:true}); pump() }
+  var idleT;
+  function idle(){
+    clearTimeout(idleT); var l = S.lead;
+    if(!l || S.human || l.nudged || (S.mode !== 'slots' && S.mode !== 'confirm')) return;
+    idleT = setTimeout(function(){
+      if(S.busy || S.human || S.lead !== l || !$('phone').classList.contains('in-chat')) return;
+      l.nudged = true; $('quick').textContent = '';
+      note('O cliente parou de responder e o assistente retoma sozinho. Aqui leva 40 segundos. No uso real, você escolhe o tempo.');
+      if(S.mode === 'confirm') return say('Ainda está por aí? Só falta confirmar os dados para eu passar ao vendedor.', ['Está certo','Corrigir']);
+      var left = ORDER.filter(function(f){ return !l[f] }).length;
+      say('Ainda está por aí? ' + (left > 1 ? 'Faltam só ' + left + ' respostas' : 'Falta só uma resposta') + ' para eu passar seu pedido ao vendedor.'); askNext();
+    }, IDLE);
+  }
+  function pump(){
+    if(S.busy || !S.out.length) return;
+    if(S.out[0].note){ var k = S.out.shift(); push('note', k.t); if(S.out.length) pump(); else if(!S.human) quick(k.q); return }
+    S.busy = true; $('quick').textContent = '';
+    var m = S.out.shift(), my = epoch, dots = document.createElement('div');
+    dots.className = 'typing'; dots.innerHTML = '<i></i><i></i><i></i>'; dots.setAttribute('aria-hidden','true');
+    $('log').appendChild(dots); bottom();
+    setTimeout(function(){
+      if(my !== epoch) return;
+      dots.remove(); S.busy = false; if(S.human){ S.out = []; return }
+      push('bot', m.t); if(S.lead && !S.lead.reply) S.lead.reply = Math.max(1, Math.round((Date.now() - S.lead.at) / 1000));
+      if(S.out.length) pump(); else { quick(m.q); idle() }
+    }, reduce ? 150 : Math.min(1300, 550 + m.t.length * 6));
+  }
+  function push(who, text){
+    S.msgs.push([who,text]);
+    var d = document.createElement('div'); d.className = who === 'note' ? 'note' : 'msg ' + who;
+    if(who === 'bot' || who === 'team'){ var s = document.createElement('small'); s.textContent = who === 'team' ? SELLER + ', vendedor' : 'Assistente'; d.appendChild(s); }
+    d.appendChild(document.createTextNode(text));
+    var t = $('log').querySelector('.typing');
+    $('log').insertBefore(d, who === 'user' ? t : null); bottom();
+    if(openId) talk();
+  }
+  function bottom(){ var l = $('log'); l.scrollTop = l.scrollHeight }
+  function quick(list){
+    $('quick').textContent = '';
+    list.forEach(function(q){ var b = document.createElement('button'); b.type = 'button'; b.textContent = q; b.onclick = function(){ receive(q); if(!narrow.matches) $('text').focus() }; $('quick').appendChild(b) });
+    bottom();
+  }
+
+  function receive(text){
+    text = text.trim(); if(!text) return;
+    clearTimeout(idleT); $('quick').textContent = '';
+    push('user', text);
+    var first = !S.lead;
+    if(first){ newLead(); notify('Novo contato no painel', S.lead) }
+    if(S.human) return toSeller(norm(text), parse(text));
+    think(text); draw(S.lead.id);
+  }
+
+  /* com o vendedor no comando, o assistente só sinaliza o painel */
+  function toSeller(n, p){
+    var l = S.lead; if(l.stage === 'cotacao') merge(p); l.wait = true; l.tag = 'Cliente respondeu';
+    hint('');
+    if(S.deal === l){
+      if(/caro|desconto|abaixa|negoci|menos|melhorar|\bnao\b/.test(n)) l.tag = 'Quer negociar';
+      else if(/aceit|fech|pode ser|pode agendar|combinado|\bsim\b|\bok\b|bora|quero/.test(n)) l.tag = 'Cliente aceitou';
+    }
+    draw(l.id); notify(l.tag === 'Cliente aceitou' ? 'O cliente aceitou a proposta' : l.tag === 'Quer negociar' ? 'O cliente quer negociar' : 'O cliente respondeu', l);
+  }
+
+  function think(text){
+    var n = norm(text), p = parse(text);
+    if(/atendente|humano|vendedor|\b(uma|com|alguma|outra) pessoa\b|^pessoa\b|falar com|alguem/.test(n)) return callHuman();
+    var code = /\b(?:tr)?\s*-?\s*(\d{4})\b/.exec(n);
+    var faq = FAQ.filter(function(f){ return f[0].test(n) })[0];
+    if(S.mode === 'track' && !code && (faq || (p.origem && p.destino) || /cotar|cotacao|frete|orcamento/.test(n))) S.mode = null;
+    if(S.mode === 'track' || /rastre|\btr\s*-?\s*\d|cade (a )?(minha )?carga|onde (esta|ta)/.test(n)) return track(code && code[1]);
+
+    if(S.mode === 'slots'){
+      if(faq && /\?|^(tem|qual|quais|como|voces)\b/.test(n)){ say(faq[1]); return askNext() }
+      return fill(text, n, p);
+    }
+    if(S.mode === 'confirm') return confirm(text, n, p);
+    if(faq){ S.misses = 0; return say(faq[1], ['Cotar um frete','Rastrear carga']) }
+    if((p.origem && p.destino) || ((p.origem || p.destino) && (p.carga || p.peso)) || p.loose.length > 1 || /cotar|cotacao|frete|orcamento|preco|valor|quanto (custa|fica|sai)|transportar|\blevar\b|\bmandar\b/.test(n)) return startQuote(p);
+    if(/obrigad|valeu|brigad/.test(n)){ S.misses = 0; return say('Por nada! Se precisar, é só escrever.', MENU) }
+    if(/^(oi|ola|bom dia|boa tarde|boa noite|opa|e ai|tudo bem)/.test(n)){ S.misses = 0; return hello() }
+    if(S.lead.stage === 'cotacao'){ merge(p, true); S.lead.tag = 'Cliente respondeu'; return say('Deixei anotado para o ' + SELLER + '. Ele te responde por aqui.', ['Tem seguro?','Qual é o prazo?']) }
+    if(++S.misses > 1){ S.misses = 0; return say('Ainda não entendi. Quer que eu chame o vendedor?', ['Falar com o vendedor','Cotar um frete']) }
+    say('Não entendi bem. Posso cotar um frete, rastrear uma carga ou tirar uma dúvida sobre prazo, seguro e pagamento.', MENU);
+  }
+  function hello(){ say('Olá! Sou o assistente da ' + company + '. Posso cotar um frete, rastrear uma carga ou tirar uma dúvida. O que você precisa?', MENU) }
+
+  /* cotação */
+  function merge(p, force){
+    var l = S.lead, got = [];
+    ['origem','destino','carga','peso','quando'].forEach(function(k){ if(p[k] && (force || !l[k])){ l[k] = p[k]; got.push(k) } });
+    return got;
+  }
+  function route(l){ return l.origem && l.destino ? l.origem + ' → ' + l.destino : l.origem ? 'Sai de ' + l.origem : l.destino ? 'Vai para ' + l.destino : '' }
+  function brief(l){ return [route(l), l.carga, l.peso, l.quando].filter(Boolean).join(', ') }
+  function startQuote(p){
+    S.misses = 0;
+    if(S.lead.stage !== 'novo') newLead(S.lead.nome);
+    delete S.lead.tag;
+    p.loose.forEach(function(c){ if(!p.origem) p.origem = c; else if(!p.destino) p.destino = c });
+    var got = merge(p); S.mode = 'slots';
+    say(got.length ? 'Claro! Já anotei: ' + brief(S.lead) + '.' : 'Claro, vamos cotar. São poucas perguntas.');
+    askNext();
+  }
+  function askNext(){
+    if(S.lead.origem && S.lead.origem === S.lead.destino){
+      S.lead.destino = ''; S.mode = 'slots'; S.ask = 'destino';
+      return say('A origem e o destino ficaram iguais. Para qual cidade vai a carga?');
+    }
+    var k = ORDER.filter(function(f){ return !S.lead[f] })[0];
+    if(!k) return summary();
+    S.mode = 'slots'; S.ask = k; say(ASK[k][0], ASK[k][1]);
+  }
+  function fill(text, n, p){
+    var l = S.lead, k = S.ask, clean = text.replace(/\s+/g,' ').replace(/[.!]+$/,'').trim();
+    if(k === 'nome'){
+      var nm = clean.replace(/^(oi,?\s+)?(o\s+)?(meu nome é|meu nome e|me chamo|aqui é o|aqui é a|aqui é|sou o|sou a|sou|é o|é a|é)\s+/i,'').slice(0,40);
+      if(!/[a-zà-ú]{2}/i.test(nm)) return say('Pode me dizer só o seu nome?');
+      l.nome = nm === nm.toLowerCase() ? title(nm) : nm; return askNext();
+    }
+    if(p.loose.length){
+      if(k === 'destino') p.destino = p.destino || p.loose[0];
+      else if(k === 'origem'){ p.origem = p.origem || p.loose[0]; if(p.loose[1]) p.destino = p.destino || p.loose[1] }
+    }
+    var before = !!l[k]; merge(p);
+    if(!before && !l[k]){
+      if(k === 'origem' || k === 'destino'){
+        var c = clean.replace(/^(ela |a carga )?(sai|saindo|vai|é|e)?\s*(de|do|da|para|pra|pro|até|em)\s+/i,'').slice(0,40);
+        if(!/[a-zà-ú]{3}/i.test(c) || /nao sei|^(sim|nao|ok|oi|ola)$/.test(norm(c))) return say('Não reconheci a cidade. Pode escrever o nome dela?');
+        l[k] = c === c.toLowerCase() ? title(c) : c;
+      } else if(k === 'peso'){
+        if(/^\d+([.,]\d+)?$/.test(clean)) return say('São ' + clean + ' toneladas ou ' + clean + ' quilos?', [clean + ' toneladas', clean + ' quilos']);
+        l.peso = /nao sei|sem ideia|nao faco/.test(n) ? 'A confirmar' : cap(clean.slice(0,40));
+      } else if(k === 'carga' && !/[a-zà-ú]{3}/i.test(clean)) return say('Me conta o que é a carga. Por exemplo: soja, móveis ou máquinas.', ASK.carga[1]);
+      else l[k] = cap(clean.slice(0,60));
+    } else if(k === 'carga' && !p.peso && clean.length <= 40) l.carga = cap(clean);
+    askNext();
+  }
+  function summary(){
+    var l = S.lead; S.mode = 'confirm'; S.ask = null;
+    say('Confere para mim, ' + l.nome.split(' ')[0] + '?\n' + FIELDS.map(function(f){ return f[1] + ': ' + l[f[0]] }).join('\n'), ['Está certo','Corrigir']);
+  }
+  function confirm(text, n, p){
+    var l = S.lead;
+    if(S.ask === 'fix'){
+      var f = FIELDS.filter(function(x){ return n.indexOf(norm(x[1])) > -1 })[0];
+      if(f && !p[f[0]]){ l[f[0]] = ''; return askNext() }
+    }
+    p.loose.forEach(function(c){ if(!p.destino) p.destino = c });
+    if(merge(p, true).length){ say('Corrigi aqui.'); return askNext() }
+    if(/corrig|errad|mudar|trocar|\bnao\b/.test(n)){ S.ask = 'fix'; return say('O que eu preciso corrigir?', FIELDS.map(function(x){ return x[1] })) }
+    if(/cert|\bsim\b|isso|\bok\b|confir|perfeito|pode/.test(n)){
+      S.mode = null; l.stage = 'cotacao'; step(2);
+      notify('Pedido pronto para o vendedor', l);
+      say('Pronto, ' + l.nome.split(' ')[0] + '! Passei tudo para o ' + SELLER + ', nosso vendedor. Ele te manda o valor por aqui.');
+      return note('O assistente entregou o pedido. Agora é com o vendedor.', ['Tem seguro?','Qual é o prazo?']);
+    }
+    say('Os dados estão certos ou quer corrigir algum?', ['Está certo','Corrigir']);
+  }
+
+  /* rastreio, pessoa, proposta */
+  function track(code){
+    if(S.lead.stage === 'novo' && !S.lead.origem) S.lead.tag = 'Rastreio';
+    if(!code){ S.mode = 'track'; return say('Qual é o código da carga? Nesta simulação, use TR-1042 ou TR-2087.', ['TR-1042','TR-2087']) }
+    S.mode = null; S.misses = 0;
+    if(TRACK[code]) return say(TRACK[code](), ['Cotar um frete','Falar com o vendedor']);
+    S.mode = 'track'; say('Não achei a carga TR-' + code + '. Nesta simulação só existem TR-1042 e TR-2087.', ['TR-1042','TR-2087']);
+  }
+  function callHuman(){
+    var l = S.lead, b = brief(l); S.misses = 0; S.mode = null; l.stage = 'cotacao'; l.tag = 'Pediu o vendedor';
+    say('Certo, vou chamar o ' + SELLER + ', nosso vendedor. ' + (b ? 'Já passei o que você me contou, não precisa repetir.' : 'Ele te responde por aqui.'), ['Tem seguro?','Qual é o prazo?']);
+    notify('O cliente pediu o vendedor', l);
+  }
+  function takeOver(l){
+    clearTimeout(idleT); S.out = []; $('quick').textContent = ''; S.lead = l; l.wait = false; delete l.tag;
+    if(l.stage === 'novo') l.stage = 'cotacao';
+    if(!S.human){ S.human = true; push('note', SELLER + ' assumiu a conversa. O assistente parou de responder.') }
+    who();
+  }
+  function who(){ $('who').textContent = S.human ? SELLER + ', vendedor' : 'Assistente automático' }
+
+  /* ---------- painel ---------- */
+  var get = function(id){ return S.leads.filter(function(l){ return l.id === id })[0] };
+  function el(tag, cls, text){ var e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e }
+  function tagsOf(l, box){
+    if(l.live) box.appendChild(el('span','tag live','Desta conversa'));
+    if(l.tag) box.appendChild(el('span', l.tag === 'Cliente aceitou' ? 'tag ok' : 'tag hot', l.tag));
+    if(isHot(l.quando) && l.stage !== 'fechado') box.appendChild(el('span','tag hot','Com pressa'));
+  }
+  function draw(flash){
+    var focused = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.lead : null;
+    var board = $('board'), x = board.scrollLeft; board.textContent = '';
+    STAGES.forEach(function(st){
+      var list = S.leads.filter(function(l){ return l.stage === st[0] }), col = el('section','col' + (st[0] === 'novo' ? ' bot' : '')), h = el('h4','',st[1]);
+      h.appendChild(el('span','',list.length)); col.appendChild(h); col.appendChild(el('p','d',st[2]));
+      if(!list.length) col.appendChild(el('p','none','Nenhum por aqui.'));
+      list.forEach(function(l){
+        var b = el('button','lead' + (l.live ? ' live' : '') + (l.id === flash ? ' flash' : '')); b.type = 'button'; b.dataset.lead = l.id;
+        b.appendChild(el('b','',l.nome || 'Contato sem nome ainda'));
+        var r = route(l) || l.note || (l.tag === 'Rastreio' ? 'Consultou uma carga' : 'Conversando com o assistente'); b.appendChild(el('span','r',r));
+        var c = [l.carga,l.peso].filter(Boolean).join(', '); if(c) b.appendChild(el('span','r',c));
+        if(l.valor) b.appendChild(el('span','v',brl(l.valor)));
+        tagsOf(l,b); b.appendChild(el('span','m',l.src + ', ' + l.ago));
+        b.onclick = function(){ openSheet(l.id) }; col.appendChild(b);
+      });
+      board.appendChild(col);
+    });
+    board.scrollLeft = x;
+    var hit = flash && board.querySelector('.flash');
+    if(hit){ var c = hit.parentNode, to = c.offsetLeft - board.offsetLeft - 14; if(to < x || to + c.offsetWidth > x + board.clientWidth) board.scrollTo({left:to, behavior:reduce ? 'auto' : 'smooth'}) }
+    if(focused){ var f = board.querySelector('[data-lead="' + focused + '"]'); if(f) f.focus({preventScroll:true}) }
+    var sum = function(s){ return S.leads.reduce(function(t,l){ return t + (l.stage === s ? l.valor || 0 : 0) },0) };
+    $('sAll').textContent = S.leads.length;
+    $('sWait').textContent = S.leads.filter(function(l){ return l.stage === 'cotacao' }).length;
+    $('sProp').textContent = brl(sum('proposta')); $('sWon').textContent = brl(sum('fechado'));
+    if(openId) sheet();
+  }
+  function openSheet(id){
+    lastFocus = id; openId = id; $('price').value = ''; $('teamText').value = ''; $('priceHint').textContent = '';
+    sheet(); $('sheet').classList.add('open'); $('shClose').focus({preventScroll:true});
+    $('sheet').querySelector('.sheet-body').scrollTop = 0; $('shTalk').scrollTop = 1e6;
+  }
+  function closeSheet(){
+    if(!openId) return; openId = null; $('sheet').classList.remove('open');
+    var c = $('board').querySelector('[data-lead="' + lastFocus + '"]'); if(c) c.focus({preventScroll:true});
+  }
+  function sheet(){
+    var l = get(openId); if(!l) return closeSheet();
+    $('shName').textContent = l.nome || 'Contato sem nome ainda';
+    $('shTags').textContent = ''; tagsOf(l,$('shTags'));
+    var d = $('shData'); d.textContent = '';
+    FIELDS.forEach(function(f){ d.appendChild(el('dt','',f[1])); d.appendChild(el('dd', l[f[0]] ? '' : 'wait', l[f[0]] || (l.live && l.stage === 'novo' ? 'O assistente vai perguntar' : 'Não informado'))) });
+    d.appendChild(el('dt','','Veio de')); d.appendChild(el('dd','',l.src));
+    if(l.reply){ d.appendChild(el('dt','','1ª resposta')); d.appendChild(el('dd','','Em ' + l.reply + (l.reply > 1 ? ' segundos' : ' segundo') + ', pelo assistente')) }
+    if(l.valor){ d.appendChild(el('dt','','Valor')); d.appendChild(el('dd','',brl(l.valor))) }
+    var ready = l.stage !== 'fechado' && (l.live ? l.stage !== 'novo' : !!(l.origem && l.destino));
+    $('closeBox').hidden = !(l.live && l.stage === 'proposta' && l.tag === 'Cliente aceitou');
+    $('priceForm').hidden = l.stage === 'fechado';
+    $('priceBtn').disabled = $('price').disabled = !ready;
+    $('priceBtn').textContent = l.stage === 'proposta' ? 'Enviar novo valor' : 'Enviar proposta';
+    if(!ready) hint(l.live ? 'Disponível quando o assistente terminar as perguntas. Se preferir, responda abaixo e assuma agora.' : 'Disponível quando houver origem e destino.');
+    else if($('priceHint').textContent.indexOf('Disponível') === 0) hint('');
+    $('teamForm').hidden = !l.live;
+    $('teamHint').textContent = S.human ? 'Você está no comando. O assistente está parado.' : 'Ao responder, você assume a conversa e o assistente para.';
+    $('resume').hidden = !S.human || !!S.deal;
+    var s = $('stageSel'); if(!s.options.length) STAGES.forEach(function(x){ s.add(new Option(x[1],x[0])) });
+    s.value = l.stage; talk();
+  }
+  function hint(t, err){ $('priceHint').textContent = t; $('priceHint').classList.toggle('err', !!err) }
+  function talk(){
+    var l = get(openId), t = $('shTalk'); if(!l) return; t.textContent = '';
+    (l.live ? S.msgs : l.log).forEach(function(m){ var p = el('p'); p.appendChild(el('b','',m[0] === 'note' ? '' : (m[0] === 'user' ? 'Cliente' : m[0] === 'team' ? 'Vendedor' : 'Assistente') + ': ')); p.appendChild(document.createTextNode(m[1])); t.appendChild(p) });
+    t.scrollTop = t.scrollHeight;
+  }
+
+  /* ---------- avisos, roteiro e telas ---------- */
+  var toastT;
+  function toast(text, label, act){
+    var t = $('toast'), b = t.querySelector('button'); t.querySelector('span').textContent = text;
+    b.hidden = !label; b.textContent = label || ''; b.onclick = function(){ t.classList.remove('show'); act && act() };
+    t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(function(){ t.classList.remove('show') }, 5000);
+  }
+  function notify(text, l){
+    if(!narrow.matches || !document.body.classList.contains('show-client')) return;
+    unseen++; $('badge').hidden = false; $('badge').textContent = unseen;
+    toast(text, 'Ver painel', function(){ show('owner'); if(l.stage !== 'novo' || l.wait) openSheet(l.id) });
+  }
+  function show(which){
+    document.body.classList.toggle('show-client', which === 'client'); document.body.classList.toggle('show-owner', which === 'owner');
+    document.querySelectorAll('[data-show]').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.show === which) });
+    if(which === 'owner'){
+      unseen = 0; $('badge').hidden = true;
+      var live = $('board').querySelector('.live'); if(live && narrow.matches) $('board').scrollLeft = live.parentNode.offsetLeft - $('board').offsetLeft - 14;
+    } else bottom();
+    $('toast').classList.remove('show');
+  }
+  function step(n){ if(n > S.step) S.step = n; guide() }
+  function guide(){ [].forEach.call($('guide').children, function(li,i){ li.classList.toggle('done', i < S.step); li.classList.toggle('now', i === S.step); li.querySelector('.n').textContent = i < S.step ? '✓' : i + 1; if(i === S.step) li.setAttribute('aria-current','step'); else li.removeAttribute('aria-current') }) }
+  function setCompany(n){ company = n || DEFAULT; document.querySelectorAll('[data-co]').forEach(function(e){ e.textContent = company }); $('coInput').value = company }
+  function reset(){
+    epoch++; clearTimeout(idleT); S = fresh(); unseen = 0; $('badge').hidden = true; openId = null; $('sheet').classList.remove('open');
+    $('log').textContent = ''; $('quick').textContent = ''; $('text').value = ''; $('phone').classList.remove('in-chat'); $('siteView').scrollTop = 0; $('toast').classList.remove('show');
+    who(); guide(); show('client'); draw(); $('board').scrollLeft = 0;
+  }
+
+  /* ---------- eventos ---------- */
+  $('openChat').onclick = function(){
+    $('phone').classList.add('in-chat'); step(1);
+    if(!S.msgs.length) receive('Olá! Quero cotar um frete.');
+    if(!narrow.matches) setTimeout(function(){ $('text').focus({preventScroll:true}) }, 420);
+  };
+  $('text').oninput = idle;
+  $('backSite').onclick = function(){ $('phone').classList.remove('in-chat'); $('openChat').focus({preventScroll:true}) };
+  $('sendForm').onsubmit = function(e){ e.preventDefault(); var v = $('text').value; $('text').value = ''; receive(v) };
+  $('shClose').onclick = closeSheet;
+  document.addEventListener('keydown', function(e){ if(e.key !== 'Escape') return; if($('pers').open){ $('pers').open = false; $('pers').firstElementChild.focus() } else closeSheet() });
+  document.addEventListener('click', function(e){ if($('pers').open && !$('pers').contains(e.target)) $('pers').open = false });
+  $('price').oninput = function(){ hint('') };
+  $('priceForm').onsubmit = function(e){
+    e.preventDefault(); var l = get(openId), v = money($('price').value);
+    if(!(v > 0)){ hint('Digite só o valor, por exemplo 4.800 ou 4.800,50.', true); $('price').focus(); return }
+    var again = l.stage === 'proposta'; if(l.live) takeOver(l);
+    l.valor = v; l.stage = 'proposta'; $('price').value = '';
+    if(l.live){
+      S.deal = l; S.mode = null; step(3);
+      push('team', [(again ? 'Consegui rever o valor' : 'Oi' + (l.nome ? ', ' + l.nome.split(' ')[0] : '') + '! Sua cotação ficou pronta') + ':', brief(l), 'Valor: ' + brl(v), 'Quer fechar?'].filter(Boolean).join('\n'));
+      quick(['Aceito a proposta','Achei caro']); $('phone').classList.add('in-chat');
+      if(narrow.matches) toast('Proposta enviada ao cliente', 'Ver no chat', function(){ show('client') });
+    }
+    draw(l.id); hint(l.live ? 'Enviada. O cliente já recebeu no chat.' : 'Proposta registrada. Este contato é só exemplo.');
+  };
+  $('teamForm').onsubmit = function(e){
+    e.preventDefault(); var v = $('teamText').value.trim(), l = get(openId); if(!v) return; $('teamText').value = '';
+    takeOver(l); push('team', v); if(S.deal === l && l.stage === 'proposta') quick(['Aceito a proposta','Achei caro']); draw(l.id);
+    if(narrow.matches) toast('Resposta enviada ao cliente', 'Ver no chat', function(){ show('client') });
+  };
+  $('closeBtn').onclick = function(){
+    var l = get(openId); l.stage = 'fechado'; delete l.tag; l.wait = false; S.deal = null; step(4);
+    push('team', 'Fechado' + (l.nome ? ', ' + l.nome.split(' ')[0] : '') + '! O frete ' + route(l) + ' está confirmado em ' + brl(l.valor) + '. Te chamo por aqui para combinar a coleta.');
+    S.human = false; who(); quick(['Cotar outro frete','Rastrear carga']); draw(l.id); $('shClose').focus({preventScroll:true});
+    if(narrow.matches) toast('Frete fechado: ' + brl(l.valor), 'Ver no chat', function(){ show('client') });
+  };
+  $('resume').onclick = function(){
+    S.human = false; delete S.lead.tag; S.lead.wait = false; who();
+    var part = ORDER.some(function(f){ return !S.lead[f] });
+    if(part && brief(S.lead)){ S.lead.stage = 'novo'; say('Voltei! Vamos terminar a cotação.'); askNext() }
+    else { S.mode = null; say('Voltei! Posso ajudar em mais alguma coisa?', MENU) }
+    draw(); $('teamText').focus();
+  };
+  $('stageSel').onchange = function(){ var l = get(openId); l.stage = this.value; if(S.deal === l && l.stage !== 'proposta'){ S.deal = null; $('quick').textContent = '' } draw(l.id) };
+  document.querySelectorAll('[data-show]').forEach(function(b){ b.onclick = function(){ show(b.dataset.show) } });
+  $('coForm').onsubmit = function(e){ e.preventDefault(); setCompany($('coInput').value.trim()); $('pers').open = false; $('pers').firstElementChild.focus() };
+  $('reset').onclick = reset;
+
+  setCompany(company); reset();
+  if(location.hash === '#teste') window.__demo = {parse:parse, money:money, state:function(){ return S }, receive:receive, idle:function(ms){ IDLE = ms }};
+})();
+</script>
+</body>
+</html>

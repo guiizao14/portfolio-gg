@@ -1,909 +1,320 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="parado">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Vinco Hub — Atendimento, organização e vendas no automático</title>
-<meta name="description" content="Assistente de WhatsApp, CRM simples, automações e sites para pequenos negócios. Sem complicação, explicado do jeito certo.">
-<meta name="theme-color" content="#f6f3ee">
+<title>Vinco Hub: site, WhatsApp e CRM no mesmo fio</title>
+<meta name="description" content="Sites, assistente de WhatsApp e CRM que trabalham juntos. O cliente chama, o assistente responde na hora e o seu time fecha. Teste funcionando na página.">
+<meta name="theme-color" content="#ff4f12">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vinco Hub: do oi ao fechado">
+<meta property="og:description" content="Sites, assistente de WhatsApp e CRM ligados no mesmo fio. Teste funcionando na página.">
+<script>
+/* respeita quem desligou as animações no aparelho, mas deixa a pessoa ligar aqui */
+(function(d){ var r = matchMedia('(prefers-reduced-motion: reduce)').matches, e = null, u = /[?&]movimento=([01])/.exec(location.search); try{ if(u) localStorage.setItem('movimento', u[1]); e = localStorage.getItem('movimento') }catch(x){} if(u) e = u[1]; d.classList.add('js'); if(r) d.classList.add('pediu-menos'); if(e === '1' || (e !== '0' && !r)) d.classList.remove('parado');
+/* aparelho modesto ou internet econômica já entra no modo leve */
+var n = navigator, c = n.connection || {}, m = n.deviceMemory || 8, k = n.hardwareConcurrency || 8, l = m <= 2 || (m <= 4 && k <= 8) || k <= 2 || c.saveData || /2g|3g/.test(c.effectiveType || ''), f = /[?&]leve=([01])/.exec(location.search); try{ if(sessionStorage.getItem('leve')) l = true }catch(x){} if(f) l = f[1] === '1'; if(l) d.classList.add('leve') })(document.documentElement);
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23ff4f12'/%3E%3Cpath d='M6 7l6 10 6-10' fill='none' stroke='%231a0c12' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.pexels.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<script>document.documentElement.classList.add('js')</script>
-<style>
-:root{
-  --bg:#f6f3ee;--surface:#fff;--surface-2:#efebe4;--ink:#121212;--ink-2:#55534e;--ink-3:#6b6862;
-  --line:#e2ddd4;--acc:#d4400a;--acc-bright:#ff5a1f;--acc-soft:#ffe9df;--ok:#1a9e5c;--wa:#25d366;--dark:#121212;
-  --r-sm:8px;--r:14px;--r-lg:22px;--r-xl:28px;
-  --shadow:0 1px 2px rgba(0,0,0,.05),0 8px 24px -8px rgba(0,0,0,.12);
-  --ease:cubic-bezier(.22,1,.36,1);
-  --pad:clamp(20px,4vw,40px);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font:400 17px/1.6 Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:clip}
-img{display:block;max-width:100%}
-a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-.wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 var(--pad)}
-h1,h2,h3,h4{font-family:'Inter Tight',Inter,sans-serif;font-weight:600;letter-spacing:-.025em;line-height:1.08}
-.serif{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.88rem;font-weight:500;color:var(--ink-2)}
-.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc-bright)}
-h2{font-size:clamp(2rem,4.6vw,3.4rem);margin:14px 0 16px}
-.lead{font-size:clamp(1.02rem,1.6vw,1.15rem);color:var(--ink-2);max-width:620px}
-section{padding:clamp(72px,11vw,128px) 0}
-
-/* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 24px;border-radius:999px;background:var(--ink);color:#fff;font-weight:500;font-size:.98rem;transition:transform .25s var(--ease),background .25s,box-shadow .25s;white-space:nowrap}
-.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px -10px rgba(0,0,0,.45)}
-.btn:active{transform:translateY(0) scale(.98)}
-.btn.acc{background:var(--acc)}
-.btn.line{background:transparent;color:var(--ink);border:1px solid var(--line);background:var(--surface)}
-.btn.line:hover{border-color:var(--ink)}
-.btn svg{width:18px;height:18px;flex:none}
-.link{font-weight:500;background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .35s var(--ease)}
-.link:hover{background-size:100% 1.5px}
-
-/* nav */
-header{position:sticky;top:0;z-index:50;background:rgba(246,243,238,.82);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
-header.scrolled{border-bottom-color:var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:20px}
-.logo{display:flex;align-items:center;gap:10px;font-family:'Inter Tight';font-weight:700;font-size:1.15rem;letter-spacing:-.02em;min-height:44px}
-.logo-mark{width:30px;height:30px;border-radius:9px;background:var(--ink);display:grid;place-items:center}
-.logo-mark svg{width:18px;height:18px}
-.menu{display:flex;gap:30px;font-size:.94rem;color:var(--ink-2)}
-.menu a:hover{color:var(--ink)}
-.nav .btn{height:42px;padding:0 18px;font-size:.92rem}
-.burger{display:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--surface);place-items:center}
-.burger span{display:block;width:16px;height:1.5px;background:var(--ink);position:relative;transition:.3s}
-.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:16px;height:1.5px;background:var(--ink);transition:.3s}
-.burger span::before{top:-5px}.burger span::after{top:5px}
-.open .burger span{background:transparent}
-.open .burger span::before{top:0;transform:rotate(45deg)}
-.open .burger span::after{top:0;transform:rotate(-45deg)}
-.drawer{display:none}
-
-/* hero */
-.hero{padding:clamp(36px,6vw,72px) 0 clamp(64px,8vw,96px)}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(36px,5vw,72px);align-items:center}
-.pill{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 8px;font-size:.86rem;color:var(--ink-2);margin-bottom:26px}
-.pill b{background:var(--acc-soft);color:#c43d0a;font-weight:600;border-radius:999px;padding:2px 9px;font-size:.78rem}
-h1{font-size:clamp(2.5rem,5.2vw,4.3rem);line-height:1.02;letter-spacing:-.035em;margin-bottom:24px}
-h1 .serif{color:var(--acc)}
-.hero p.lead{margin-bottom:34px}
-.cta{display:flex;gap:12px;flex-wrap:wrap}
-.proof{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:38px;font-size:.92rem;color:var(--ink-2)}
-.proof span{display:inline-flex;align-items:center;gap:8px}
-.proof svg{width:18px;height:18px;color:var(--ok);flex:none}
-
-.hero-visual{position:relative}
-.photo{border-radius:var(--r-xl);overflow:hidden;background:var(--surface-2);aspect-ratio:4/5;position:relative}
-.photo img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
-.hero-visual:hover .photo img{transform:scale(1.03)}
-.chat{position:absolute;left:-36px;bottom:36px;width:min(330px,86%);background:var(--surface);border-radius:20px;box-shadow:0 24px 60px -18px rgba(0,0,0,.35);overflow:hidden}
-.chat-top{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#0b5c4c;color:#fff}
-.chat-top .av{width:32px;height:32px;border-radius:50%;background:var(--wa);display:grid;place-items:center;flex:none}
-.chat-top .av svg{width:18px;height:18px}
-.chat-top b{display:block;font-size:.9rem;line-height:1.2}
-.chat-top small{font-size:.74rem;opacity:.85}
-.chat-body{background:#efe8de;padding:12px;display:flex;flex-direction:column;gap:7px;height:206px;justify-content:flex-end;overflow:hidden}
-.msg{max-width:84%;padding:7px 11px;border-radius:12px;font-size:.84rem;line-height:1.4;box-shadow:0 1px 1px rgba(0,0,0,.06);animation:msgIn .45s var(--ease) both}
-.msg.in{background:#fff;align-self:flex-start;border-top-left-radius:4px}
-.msg.out{background:#d9fdd3;align-self:flex-end;border-top-right-radius:4px}
-.typing{display:flex;gap:4px;padding:10px 12px;background:#d9fdd3;align-self:flex-end;border-radius:12px;border-top-right-radius:4px}
-.typing i{width:6px;height:6px;border-radius:50%;background:#6d8f68;animation:dot 1s infinite}
-.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
-@keyframes msgIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
-@keyframes dot{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
-.toast{position:absolute;right:-24px;top:40px;background:var(--surface);border-radius:16px;padding:12px 16px 12px 12px;display:flex;align-items:center;gap:12px;box-shadow:var(--shadow);font-size:.86rem;opacity:0;transform:translateY(10px);transition:.5s var(--ease)}
-.toast.show{opacity:1;transform:none}
-.toast .ic{width:34px;height:34px;border-radius:10px;background:#e7f6ee;color:var(--ok);display:grid;place-items:center;flex:none}
-.toast .ic svg{width:18px;height:18px}
-.toast b{display:block;font-weight:600}
-.toast small{color:var(--ink-3)}
-
-/* who */
-.who{padding:0 0 clamp(56px,8vw,88px)}
-.who p{text-align:center;color:var(--ink-3);font-size:.92rem;margin-bottom:18px}
-.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
-.chip{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:.92rem;transition:.25s var(--ease)}
-.chip:hover{border-color:var(--ink);transform:translateY(-2px)}
-
-/* before/after */
-.ba{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.ba-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:44px}
-.seg{display:inline-flex;background:var(--surface-2);border-radius:999px;padding:5px;position:relative}
-.seg button{position:relative;z-index:1;height:44px;padding:0 22px;border-radius:999px;font-weight:500;font-size:.95rem;color:var(--ink-2);transition:color .3s}
-.seg button[aria-pressed=true]{color:#fff}
-.seg .knob{position:absolute;top:5px;bottom:5px;left:5px;border-radius:999px;background:var(--ink);transition:transform .45s var(--ease),width .45s var(--ease),background .3s}
-.seg.after .knob{background:var(--ok)}
-.ba-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.ba-card{border:1px solid var(--line);border-radius:var(--r-lg);padding:26px;min-height:220px;display:flex;flex-direction:column;justify-content:space-between;background:var(--bg);transition:background .45s,border-color .45s}
-.ba-card .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#fde8e1;color:#c43d0a;transition:.45s}
-.ba-card .ic svg{width:22px;height:22px}
-.ba-card h3{font-size:1.18rem;margin:18px 0 6px;letter-spacing:-.015em}
-.ba-card p{font-size:.94rem;color:var(--ink-2)}
-.ba-card .t{transition:opacity .25s}
-.ba.is-after .ba-card{background:#f2faf5;border-color:#cfeadb}
-.ba.is-after .ba-card .ic{background:#dff3e8;color:var(--ok)}
-.swap{opacity:0}
-
-/* services bento */
-.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:18px;margin-top:48px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;display:flex;flex-direction:column;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
-.card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
-.card .txt{padding:28px 28px 26px}
-.card h3{font-size:1.35rem;margin-bottom:8px}
-.card p{color:var(--ink-2);font-size:.96rem}
-.card .tag{display:inline-block;font-size:.78rem;font-weight:600;color:var(--ink-3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
-.card .vis{flex:1;min-height:240px;background:var(--surface-2);position:relative;overflow:hidden;display:grid;place-items:center;padding:24px}
-.c-7{grid-column:span 7}.c-5{grid-column:span 5}
-
-/* mini chat in card */
-.mini-chat{width:100%;max-width:360px;display:flex;flex-direction:column;gap:8px}
-.mini-chat .msg{animation:none;font-size:.86rem}
-.mini-chat .msg.out{position:relative}
-.mini-chat .ai{display:inline-block;font-size:.66rem;font-weight:600;color:#0b5c4c;background:#c9f0d4;border-radius:6px;padding:1px 6px;margin-bottom:3px}
-
-/* kanban */
-.kanban{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;max-width:420px}
-.col{background:rgba(255,255,255,.6);border-radius:12px;padding:10px;min-height:190px}
-.col h5{font:600 .72rem Inter;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3);margin-bottom:8px;display:flex;justify-content:space-between}
-.lead-card{background:#fff;border-radius:9px;padding:9px 10px;font-size:.78rem;box-shadow:0 1px 2px rgba(0,0,0,.06);margin-bottom:7px}
-.lead-card b{display:block;font-size:.82rem}
-.lead-card small{color:var(--ink-3)}
-.lead-card .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px}
-.lead-card.moving{animation:move 6s var(--ease) infinite}
-@keyframes move{0%,20%{transform:translate(0,0)}35%,70%{transform:translate(calc(100% + 30px),0)}85%,100%{transform:translate(0,0);opacity:1}}
-
-/* diagram */
-.diagram{width:100%;max-width:520px;height:auto}
-.diagram .node rect{fill:#fff;stroke:var(--line)}
-.diagram text{font:500 12px Inter,sans-serif;fill:var(--ink)}
-.diagram .hub rect{fill:var(--ink);stroke:none}
-.diagram .hub text{fill:#fff;font-weight:600}
-.diagram path{fill:none;stroke:#cfc8bc;stroke-width:1.5}
-.diagram circle.pulse{fill:var(--acc-bright)}
-
-/* mini browser */
-.browser{width:100%;max-width:380px;background:#fff;border-radius:12px;box-shadow:var(--shadow);overflow:hidden}
-.browser .bar{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid var(--line)}
-.browser .bar i{width:8px;height:8px;border-radius:50%;background:#e2ddd4}
-.browser .bar span{margin-left:8px;font-size:.72rem;color:var(--ink-3);background:var(--surface-2);border-radius:6px;padding:2px 10px;flex:1}
-.browser img{width:100%;height:150px;object-fit:cover}
-.browser .body{padding:12px 14px}
-.browser .body b{display:block;font-family:'Inter Tight';font-size:1rem;margin-bottom:6px}
-.browser .body .wbtn{display:inline-flex;align-items:center;gap:6px;background:var(--wa);color:#fff;font-size:.74rem;font-weight:600;padding:6px 11px;border-radius:999px}
-
-/* niches */
-.niche{display:grid;grid-template-columns:300px 1fr;gap:clamp(24px,4vw,56px);margin-top:48px;align-items:start}
-.tabs{display:flex;flex-direction:column;gap:4px}
-.tab{display:flex;align-items:center;gap:12px;text-align:left;padding:13px 16px;border-radius:12px;color:var(--ink-2);font-weight:500;transition:background .25s,color .25s}
-.tab:hover{background:var(--surface);color:var(--ink)}
-.tab[aria-selected=true]{background:var(--ink);color:#fff}
-.tab .n{font-size:.75rem;opacity:.6;font-variant-numeric:tabular-nums}
-.panel{display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-xl);overflow:hidden;min-height:460px}
-.panel .ph{position:relative;overflow:hidden;background:var(--surface-2)}
-.panel .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease),opacity .4s}
-.panel:hover .ph img{transform:scale(1.03)}
-.panel .tx{padding:clamp(26px,3.4vw,44px);display:flex;flex-direction:column}
-.panel h3{font-size:clamp(1.5rem,2.4vw,1.9rem);margin-bottom:10px}
-.panel .tx>p{color:var(--ink-2);margin-bottom:22px}
-.uses{list-style:none;display:flex;flex-direction:column;gap:14px;margin-bottom:28px}
-.uses li{display:flex;gap:12px;font-size:.97rem}
-.uses li svg{width:22px;height:22px;flex:none;color:var(--acc);margin-top:1px}
-.panel .btn{margin-top:auto;align-self:flex-start}
-.fade{animation:fade .45s var(--ease)}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-
-/* steps */
-.how{background:var(--dark);color:#fff}
-.how .eyebrow{color:#b9b5ad}
-.how .lead{color:#b9b5ad}
-.steps{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,40px);margin-top:64px}
-.steps::before{content:"";position:absolute;top:27px;left:28px;right:28px;height:1px;background:#33322f}
-.steps .bar{position:absolute;top:27px;left:28px;height:1px;background:var(--acc-bright);width:0;transition:width 1.6s var(--ease)}
-.steps.in .bar{width:calc(100% - 56px)}
-.step .num{width:56px;height:56px;border-radius:50%;background:var(--dark);border:1px solid #3d3c38;display:grid;place-items:center;font-family:'Inter Tight';font-weight:600;position:relative;z-index:1;margin-bottom:26px;transition:background .4s,border-color .4s}
-.steps.in .step .num{background:var(--acc);border-color:var(--acc);color:#fff}
-.steps.in .step:nth-child(3) .num{transition-delay:.5s}
-.steps.in .step:nth-child(4) .num{transition-delay:1s}
-.step h3{font-size:1.4rem;margin-bottom:10px}
-.step p{color:#b9b5ad;font-size:.97rem}
-.step small{display:inline-block;margin-top:14px;font-size:.82rem;color:#fff;background:#262522;border-radius:999px;padding:4px 12px}
-
-/* portfolio */
-.sites{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:48px}
-.site{display:block;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
-.site:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
-.prev{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--surface-2);border-bottom:1px solid var(--line)}
-.prev iframe{position:absolute;top:0;left:0;width:1280px;height:800px;border:0;transform-origin:0 0;pointer-events:none}
-.prev::after{content:"";position:absolute;inset:0}
-.site .meta{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px}
-.site .meta small{display:block;color:var(--ink-3);font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;font-weight:600}
-.site .meta b{font-family:'Inter Tight';font-size:1.2rem;font-weight:600;letter-spacing:-.015em}
-.arrow{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;flex:none;transition:.3s var(--ease)}
-.arrow svg{width:18px;height:18px}
-.site:hover .arrow{background:var(--ink);color:#fff;border-color:var(--ink);transform:rotate(-45deg)}
-
-/* plans */
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px;align-items:stretch}
-.plan{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:32px 28px;display:flex;flex-direction:column}
-.plan.hot{background:var(--dark);color:#fff;border-color:var(--dark)}
-.plan .for{font-size:.9rem;color:var(--ink-3);margin:6px 0 22px}
-.plan.hot .for{color:#a9a59d}
-.plan h3{font-size:1.5rem}
-.plan .badge{align-self:flex-start;font-size:.74rem;font-weight:600;background:var(--acc);color:#fff;border-radius:999px;padding:3px 10px;margin-bottom:14px}
-.plan ul{list-style:none;display:flex;flex-direction:column;gap:12px;margin-bottom:30px;flex:1}
-.plan li{display:flex;gap:10px;font-size:.95rem}
-.plan li svg{width:20px;height:20px;flex:none;color:var(--ok)}
-.plan.hot li svg{color:#7fe0a8}
-.plan .btn{width:100%}
-.plan.hot .btn{background:#fff;color:var(--ink)}
-.plans-note{text-align:center;color:var(--ink-3);font-size:.92rem;margin-top:22px}
-
-/* faq */
-.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,5vw,80px);align-items:start}
-.faq details{border-bottom:1px solid var(--line)}
-.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-family:'Inter Tight';font-size:1.14rem;font-weight:600;letter-spacing:-.01em}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary .pm{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;flex:none;transition:transform .35s var(--ease),background .25s}
-.faq summary .pm svg{width:14px;height:14px}
-.faq details[open] summary .pm{transform:rotate(45deg);background:var(--ink);color:#fff;border-color:var(--ink)}
-.faq details p{color:var(--ink-2);padding:0 50px 24px 0}
-
-/* final cta */
-.final{padding-top:0}
-.final-box{position:relative;border-radius:var(--r-xl);overflow:hidden;background:var(--dark);color:#fff;display:grid;grid-template-columns:1.1fr .9fr;min-height:440px}
-.final-box .tx{padding:clamp(36px,5vw,64px);display:flex;flex-direction:column;justify-content:center}
-.final-box h2{color:#fff}
-.final-box p{color:#c4c0b8;margin-bottom:30px;max-width:460px}
-.final-box .ph{position:relative}
-.final-box .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.final-box .ph::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--dark),transparent 40%);z-index:1}
-
-footer{padding:40px 0 calc(40px + env(safe-area-inset-bottom));color:var(--ink-3);font-size:.88rem}
-.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:28px}
-
-/* floating whatsapp on mobile */
-.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;width:56px;height:56px;border-radius:50%;background:var(--wa);display:none;place-items:center;box-shadow:0 10px 30px -8px rgba(0,0,0,.4);transition:transform .25s var(--ease)}
-.fab:active{transform:scale(.94)}
-.fab svg{width:28px;height:28px;color:#fff}
-
-/* ===== effects ===== */
-.progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--acc-bright);transform-origin:0 50%;transform:scaleX(0);z-index:70;pointer-events:none}
-/* headline word reveal + scribble */
-.split .w{display:inline-block;opacity:0;transform:translateY(.45em);filter:blur(6px)}
-.ready .split .w{opacity:1;transform:none;filter:none;transition:opacity .8s var(--ease),transform .8s var(--ease),filter .8s var(--ease);transition-delay:calc(var(--i) * 70ms + 80ms)}
-.no-js .split .w,html:not(.js) .split .w{opacity:1;transform:none;filter:none}
-.hl{position:relative;white-space:nowrap}
-.scribble{position:absolute;left:-2%;bottom:-.12em;width:104%;height:.32em;overflow:visible}
-.scribble path{fill:none;stroke:var(--acc-bright);stroke-width:4;stroke-linecap:round;stroke-dasharray:240;stroke-dashoffset:240}
-.ready .scribble path{stroke-dashoffset:0;transition:stroke-dashoffset 1s var(--ease) 1s}
-/* blob behind hero photo */
-.blob{position:absolute;inset:8% -6% -4% 10%;border-radius:42% 58% 52% 48%/50% 42% 58% 50%;background:radial-gradient(circle at 30% 30%,#ffb08f,#ff5a1f 60%,#ffd2bf);filter:blur(48px);opacity:.45;z-index:-1;animation:morph 14s ease-in-out infinite alternate}
-.hero-visual{isolation:isolate}
-@keyframes morph{0%{border-radius:42% 58% 52% 48%/50% 42% 58% 50%;transform:rotate(0) scale(1)}100%{border-radius:58% 42% 40% 60%/42% 58% 42% 58%;transform:rotate(18deg) scale(1.06)}}
-.photo img{will-change:transform}
-/* shine sweep on primary buttons */
-.shine{position:relative;overflow:hidden}
-.shine::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:sweep 4.5s ease-in-out infinite 2s}
-@keyframes sweep{0%,70%{left:-60%}100%{left:130%}}
-/* marquee of niches */
-.marquee{display:flex;flex-direction:column;gap:12px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.track{display:flex;gap:10px;width:max-content;animation:slide 48s linear infinite}
-.track.rev{animation-direction:reverse;animation-duration:56s}
-.marquee:hover .track{animation-play-state:paused}
-@keyframes slide{to{transform:translateX(-50%)}}
-/* plain-words line */
-.simple{margin-top:14px;padding:10px 14px;border-radius:10px;background:var(--acc-soft);color:#7a2a08!important;font-size:.9rem!important}
-.simple b{font-weight:600}
-/* spotlight that follows the pointer on cards */
-.card,.plan,.site{position:relative}
-.spot::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,90,31,.10),transparent 45%);z-index:2}
-.spot:hover::before{opacity:1}
-.plan.hot.spot::before{background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.10),transparent 45%)}
-/* assistant card chat plays when visible */
-.js .card .mini-chat .msg{opacity:0;transform:translateY(8px)}
-.js .card.in .mini-chat .msg{opacity:1;transform:none;transition:opacity .5s var(--ease),transform .5s var(--ease)}
-.js .card.in .mini-chat .msg:nth-child(2){transition-delay:.7s}
-.js .card.in .mini-chat .msg:nth-child(3){transition-delay:1.5s}
-.js .card.in .mini-chat .msg:nth-child(4){transition-delay:2.2s}
-/* icons pop in before/after */
-.ba-card .ic{transition:transform .45s var(--ease),background .45s,color .45s}
-.ba.is-after .ba-card .ic{transform:rotate(-8deg) scale(1.08)}
-
-/* entrance + reveal */
-.js [data-enter]{opacity:0;transform:translateY(18px)}
-.js .ready [data-enter]{opacity:1;transform:none;transition:opacity .9s var(--ease),transform .9s var(--ease)}
-.js .ready [data-enter="2"]{transition-delay:.08s}.js .ready [data-enter="3"]{transition-delay:.16s}.js .ready [data-enter="4"]{transition-delay:.24s}.js .ready [data-enter="5"]{transition-delay:.32s}
-.js [data-reveal]{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
-.js [data-reveal].in{opacity:1;transform:none}
-
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .js [data-enter],.js [data-reveal],.split .w,.js .card .mini-chat .msg{opacity:1;transform:none;filter:none}
-  .scribble path{stroke-dashoffset:0}
-  .progress{display:none}
-}
-
-/* responsive */
-@media (max-width:1080px){
-  .ba-grid{grid-template-columns:repeat(2,1fr)}
-  .niche{grid-template-columns:1fr}
-  .tabs{flex-direction:row;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--pad) * -1);padding:0 var(--pad) 4px;scroll-snap-type:x proximity}
-  .tabs::-webkit-scrollbar{display:none}
-  .tab{white-space:nowrap;flex:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:10px 16px;scroll-snap-align:start}
-  .tab .n{display:none}
-  .chat{left:-16px}
-  .toast{right:-12px}
-}
-@media (max-width:860px){
-  .menu,.nav>.btn{display:none}
-  .burger{display:grid}
-  .drawer{display:block;position:fixed;inset:68px 0 auto 0;background:var(--bg);border-bottom:1px solid var(--line);padding:12px var(--pad) 24px;transform:translateY(-8px);opacity:0;visibility:hidden;transition:.3s var(--ease)}
-  .open .drawer{transform:none;opacity:1;visibility:visible}
-  .drawer a{display:block;padding:14px 0;font-size:1.1rem;font-weight:500;border-bottom:1px solid var(--line)}
-  .drawer .btn{margin-top:18px;width:100%;border:0}
-  .hero-grid{grid-template-columns:1fr}
-  .hero-visual{max-width:520px;width:100%;margin:0 auto}
-  .photo{aspect-ratio:4/4.4}
-  .chat{left:12px;bottom:12px;width:min(300px,calc(100% - 24px))}
-  .chat-body{height:178px}
-  .toast{right:12px;top:12px;max-width:calc(100% - 24px)}
-  .c-7,.c-5{grid-column:span 12}
-  .panel{grid-template-columns:1fr}
-  .panel .ph{aspect-ratio:16/10}
-  .steps{grid-template-columns:1fr;gap:34px}
-  .steps::before{top:28px;bottom:28px;left:27px;right:auto;width:1px;height:auto}
-  .steps .bar{top:28px;left:27px;width:1px!important;height:0;transition:height 1.6s var(--ease)}
-  .steps.in .bar{height:calc(100% - 120px)}
-  .step{display:grid;grid-template-columns:56px 1fr;column-gap:20px}
-  .step .num{margin:0;grid-row:span 3}
-  .sites,.plans{grid-template-columns:1fr}
-  .plan.hot{order:-1}
-  .faq-grid{grid-template-columns:1fr}
-  .faq details p{padding-right:0}
-  .final-box{grid-template-columns:1fr}
-  .final-box .ph{aspect-ratio:16/10;order:-1}
-  .final-box .ph::before{background:linear-gradient(0deg,var(--dark),transparent 50%)}
-  .fab{display:grid}
-  footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
-}
-@media (max-width:560px){
-  body{font-size:16px}
-  .ba-grid{grid-template-columns:1fr}
-  .ba-card{min-height:0}
-  .ba-head .seg{width:100%}
-  .seg button{flex:1;padding:0 12px}
-  .cta .btn{flex:1 1 100%}
-  .kanban{gap:6px}
-  .col{padding:7px;min-height:170px}
-  .col h5{font-size:.6rem;letter-spacing:.04em;gap:4px}
-  .lead-card{padding:7px;font-size:.72rem}
-  .lead-card b{font-size:.76rem}
-  .card .txt{padding:24px 22px}
-  .card .vis{min-height:220px;padding:18px}
-  .site .meta{padding:16px 18px}
-}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,300..900&display=swap" rel="stylesheet">
+<link media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Cormorant+Garamond:wght@600&family=Plus+Jakarta+Sans:wght@800&family=Archivo+Black&display=swap&text=Brasa%20%26SlPrdoLimCncFORMA.tu" rel="stylesheet">
+<link rel="stylesheet" href="assets/vinco.css">
+<link rel="preload" as="image" href="https://images.pexels.com/photos/2199293/pexels-photo-2199293.jpeg?auto=compress&amp;cs=tinysrgb&amp;fm=webp&amp;w=560">
 </head>
 <body>
-<div class="progress" aria-hidden="true"></div>
+<a class="pular" href="#teste">Pular para o conteúdo</a>
 
-<header id="top">
-  <div class="wrap nav">
-    <a class="logo" href="#top" aria-label="Vinco Hub — início">
-      <span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6l7 12 7-12"/></svg></span>
-      Vinco Hub
-    </a>
-    <nav class="menu" aria-label="Principal">
-      <a class="link" href="#solucoes">Soluções</a>
-      <a class="link" href="#nichos">Para o seu negócio</a>
-      <a class="link" href="#sites">Sites</a>
-      <a class="link" href="#planos">Planos</a>
-      <a class="link" href="#duvidas">Dúvidas</a>
-    </nav>
-    <a class="btn" href="#contato">Falar com a gente</a>
-    <button class="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="drawer"><span></span></button>
-  </div>
-  <div class="drawer" id="drawer">
-    <a href="#solucoes">Soluções</a>
-    <a href="#nichos">Para o seu negócio</a>
-    <a href="#sites">Sites</a>
-    <a href="#planos">Planos</a>
-    <a href="#duvidas">Dúvidas</a>
-    <a class="btn acc" href="#contato">Falar com a gente</a>
-  </div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-seta" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-mais" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-v" viewBox="0 0 24 24"><path d="M4 5l8 14 8-14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></symbol>
+</svg>
+
+<header class="topo" id="topo">
+  <a class="marca" href="#inicio" aria-label="Vinco Hub, início"><svg><use href="#i-v"/></svg><span>Vinco Hub</span></a>
+  <nav class="menu" aria-label="Principal">
+    <a href="#teste">Teste ao vivo</a><a href="#sites">Sites</a><a href="#solucoes">Soluções</a><a href="#planos">Planos</a><a href="#duvidas">Dúvidas</a>
+  </nav>
+  <a class="btn btn-topo" href="#contato">Montar o meu</a>
+  <button class="burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="gaveta"><i></i><i></i></button>
 </header>
-
-<main>
-<!-- HERO -->
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <span class="pill" data-enter="1"><b>Novo</b> Assistente de WhatsApp com inteligência artificial</span>
-      <h1 class="split">Seu negócio atendendo, organizando e vendendo <span class="serif hl">sozinho.<svg class="scribble" viewBox="0 0 220 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 C 50 4, 120 4, 217 10"/></svg></span></h1>
-      <p class="lead" data-enter="3">Um assistente responde seus clientes no WhatsApp, a agenda se organiza e as tarefas repetidas saem do seu caminho. Você não precisa entender de tecnologia: a gente monta, explica e acompanha.</p>
-      <div class="cta" data-enter="4">
-        <a class="btn acc shine" href="https://wa.me/5527999408858" data-wa="Olá! Vim pelo site da Vinco Hub e quero entender o que dá para automatizar no meu negócio." target="_blank" rel="noopener">Conversar no WhatsApp
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn line" href="#como">Ver como funciona</a>
-      </div>
-      <div class="proof" data-enter="5">
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Funciona no seu número atual</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Sem fidelidade</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Suporte de gente de verdade</span>
-      </div>
-    </div>
-
-    <div class="hero-visual" data-enter="3">
-      <span class="blob" aria-hidden="true"></span>
-      <div class="photo">
-        <img src="https://images.pexels.com/photos/5410101/pexels-photo-5410101.jpeg?auto=compress&cs=tinysrgb&w=1100" alt="Dona de floricultura sorrindo ao falar no celular" fetchpriority="high">
-      </div>
-      <div class="toast" id="toast" role="status">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg></span>
-        <span><b>Horário agendado</b><small>Quinta, 16h30 · na agenda</small></span>
-      </div>
-      <div class="chat" aria-hidden="true">
-        <div class="chat-top">
-          <span class="av"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></span>
-          <span><b>Flores da Ana</b><small>online agora</small></span>
-        </div>
-        <div class="chat-body" id="chat"></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- WHO -->
-<div class="who">
-  <div class="wrap" data-reveal>
-    <p>Feito para quem toca o próprio negócio, do mais simples ao mais conectado</p>
-  </div>
-  <div class="marquee" data-reveal aria-label="Tipos de negócio atendidos">
-    <div class="track">
-      <span class="chip">🩺 Clínicas</span><span class="chip">💈 Salões e barbearias</span><span class="chip">🍽️ Restaurantes</span><span class="chip">🔧 Oficinas</span><span class="chip">🛍️ Lojas</span><span class="chip">⚖️ Escritórios</span><span class="chip">🏋️ Academias</span><span class="chip">🧑‍💻 Autônomos</span><span class="chip">🐾 Pet shops</span><span class="chip">🏠 Imobiliárias</span>
-    </div>
-    <div class="track rev">
-      <span class="chip">📊 Contabilidade</span><span class="chip">🎓 Escolas e cursos</span><span class="chip">💅 Estética</span><span class="chip">🎂 Confeitarias</span><span class="chip">🧠 Psicólogos</span><span class="chip">📸 Fotógrafos</span><span class="chip">🛡️ Corretoras de seguros</span><span class="chip">🥗 Nutricionistas</span><span class="chip">🏗️ Construção e reformas</span><span class="chip">🛵 Delivery</span>
-    </div>
-  </div>
+<div class="gaveta" id="gaveta" inert>
+  <nav aria-label="Menu do celular">
+    <a href="#teste">Teste ao vivo</a><a href="#sites">Sites</a><a href="#solucoes">Soluções</a><a href="#nichos">Seu ramo</a><a href="#planos">Planos</a><a href="#duvidas">Dúvidas</a><a href="#contato">Montar o meu</a>
+  </nav>
 </div>
 
-<!-- BEFORE / AFTER -->
-<section class="ba" id="antes-depois">
-  <div class="wrap">
-    <div class="ba-head" data-reveal>
-      <div>
-        <span class="eyebrow">Na prática</span>
-        <h2>O que muda no seu dia a dia</h2>
-        <p class="lead">Aperte o botão e compare. É a diferença entre correr atrás de tudo e ter a operação andando sozinha.</p>
-      </div>
-      <div class="seg" role="group" aria-label="Comparar antes e depois">
-        <span class="knob"></span>
-        <button type="button" aria-pressed="true" data-mode="before">Hoje</button>
-        <button type="button" aria-pressed="false" data-mode="after">Com a Vinco</button>
+<main>
+
+<!-- PALCO: a abertura e o caminho do cliente são a mesma cena, comandada pela rolagem -->
+<section class="palco" id="inicio" data-tom="tinta">
+  <div class="palco-tela">
+    <canvas class="pano" id="pano" aria-hidden="true"></canvas>
+    <canvas class="noite" id="noite" width="2" height="2" aria-hidden="true"></canvas>
+    <svg class="fio" id="fio" aria-hidden="true"><path id="fio0" pathLength="1"/><path id="fio1" pathLength="1"/><path id="fio2" pathLength="1"/><circle r="6" id="pulso0"/><circle r="6" id="pulso1"/><circle r="6" id="pulso2"/></svg>
+
+    <div class="abre" id="abre">
+      <h1><span class="linha">Do <span class="oi" id="oi">oi</span> ao</span> <span class="linha">fechado.</span></h1>
+      <p>Sites, assistente de WhatsApp e CRM ligados no mesmo fio. O cliente chama, o assistente responde na hora e o seu time fecha.</p>
+      <div class="acoes">
+        <a class="btn" href="#teste">Testar ao vivo <svg><use href="#i-seta"/></svg></a>
+        <a class="btn vazado" data-wa="Olá! Vim pelo site da Vinco Hub e quero entender o que dá para ligar no meu negócio." href="https://wa.me/5527999408858" target="_blank" rel="noopener"><svg><use href="#i-zap"/></svg> Chamar no WhatsApp</a>
       </div>
     </div>
-    <div class="ba-grid">
-      <article class="ba-card" data-reveal>
-        <span class="ic" data-ic></span>
-        <div class="t"><h3 data-b="Cliente esperando" data-a="Resposta na hora"></h3><p data-b="Mensagem chega às 22h e só é respondida no dia seguinte. O cliente já fechou com outro." data-a="O assistente responde em segundos, 24 horas, com as informações do seu negócio."></p></div>
-      </article>
-      <article class="ba-card" data-reveal>
-        <span class="ic" data-ic></span>
-        <div class="t"><h3 data-b="Agenda no caderno" data-a="Agenda que se organiza"></h3><p data-b="Horário marcado no papel, cliente que esquece e falta sem avisar." data-a="O cliente escolhe o horário pelo WhatsApp e recebe lembrete na véspera."></p></div>
-      </article>
-      <article class="ba-card" data-reveal>
-        <span class="ic" data-ic></span>
-        <div class="t"><h3 data-b="Contatos espalhados" data-a="Tudo num lugar só"></h3><p data-b="Clientes no celular, na planilha e na memória. Ninguém sabe quem comprou o quê." data-a="Cada cliente com histórico, etapa e próximo passo. Você vê tudo numa tela."></p></div>
-      </article>
-      <article class="ba-card" data-reveal>
-        <span class="ic" data-ic></span>
-        <div class="t"><h3 data-b="Trabalho repetido" data-a="Rotina no automático"></h3><p data-b="Copiar, colar, mandar cobrança, avisar que ficou pronto. Todo dia, a mesma coisa." data-a="Avisos, cobranças e relatórios saem sozinhos. Você cuida do que importa."></p></div>
-      </article>
+
+    <div class="mundo" id="mundo" role="img" aria-label="Simulação: o cliente pede uma cotação no site, o assistente conversa no WhatsApp e o pedido chega preenchido no CRM, onde o vendedor fecha.">
+      <div class="obj o-site" id="oSite" aria-hidden="true">
+        <div class="s-topo"><i></i>Transportadora Exemplo</div>
+        <div class="s-foto"></div>
+        <div class="s-corpo"><b>Sua carga na estrada, sem você correr atrás de resposta</b><span>Peça a cotação agora e receba o valor pelo chat.</span><em class="s-btn" id="sBtn">Cotar frete</em></div>
+        <u class="porta dir" id="pSite"></u>
+      </div>
+      <div class="obj o-chat" id="oChat" aria-hidden="true">
+        <u class="porta esq" id="pChatE"></u><u class="porta dir" id="pChatD"></u>
+        <div class="c-topo"><svg><use href="#i-zap"/></svg><span><b>Transportadora Exemplo</b><small>Assistente automático</small></span></div>
+        <div class="c-log" id="cLog"><div id="cFila">
+          <p class="m eu">Olá! Quero cotar um frete.</p>
+          <p class="m">Claro! De onde sai e para onde vai?</p>
+          <p class="m eu">De <mark data-k="origem">Goiânia</mark> para <mark data-k="destino">Salvador</mark>, <mark data-k="peso">8 toneladas</mark> de <mark data-k="carga">soja</mark></p>
+          <p class="m">Para quando você precisa? E qual é o seu nome?</p>
+          <p class="m eu"><mark data-k="quando">Esta semana</mark>. Sou o <mark data-k="nome">João</mark></p>
+          <p class="m">Pronto, João! O Bruno, nosso vendedor, já recebeu tudo e te manda o valor por aqui.</p>
+        </div></div>
+      </div>
+      <div class="obj o-crm" id="oCrm" aria-hidden="true">
+        <u class="porta esq" id="pCrm"></u>
+        <div class="r-topo"><b>Painel da equipe</b><span>1 pedido novo</span></div>
+        <div class="r-ficha">
+          <strong class="r-nome" data-v="nome">João</strong>
+          <dl><div><dt>Origem</dt><dd data-v="origem">Goiânia</dd></div><div><dt>Destino</dt><dd data-v="destino">Salvador</dd></div><div><dt>Carga</dt><dd data-v="carga">Soja</dd></div><div><dt>Peso</dt><dd data-v="peso">8 toneladas</dd></div><div><dt>Quando</dt><dd data-v="quando">Esta semana</dd></div><div><dt>Valor</dt><dd class="r-valor" id="rValor">A definir</dd></div></dl>
+        </div>
+        <div class="r-trilho" id="rTrilho"><i></i><span>Assistente</span><span>Vendedor</span><span>Proposta</span><span>Fechado</span></div>
+      </div>
+      <div class="voadores" id="voadores" aria-hidden="true"></div>
     </div>
+
+    <ol class="falas" id="falas">
+      <li><h2>Ele chega pelo site.</h2><p>Página rápida, com a cara da empresa, e um botão que já abre a conversa.</p></li>
+      <li><h2>O assistente responde na hora.</h2><p>Domingo, feriado, onze da noite. Ele faz as perguntas certas e não deixa o interesse esfriar.</p></li>
+      <li><h2>O pedido chega pronto.</h2><p>O que o cliente contou vira ficha. Ninguém copia nada, ninguém pergunta de novo.</p></li>
+      <li><h2>Seu vendedor fecha.</h2><p>Uma pessoa assume, manda o valor e fecha. O painel acompanha até o fim.</p></li>
+      <li><h2>Tudo no mesmo fio.</h2><p>Agora é a sua vez: a mesma transportadora, funcionando de verdade, logo abaixo.</p><a class="btn" href="#teste">Quero testar <svg><use href="#i-seta"/></svg></a></li>
+    </ol>
+    <p class="aviso-sim" id="avisoSim">Simulação com empresa fictícia</p>
   </div>
 </section>
 
-<!-- SOLUTIONS -->
-<section id="solucoes">
-  <div class="wrap">
-    <div data-reveal>
-      <span class="eyebrow">Soluções</span>
-      <h2>Quatro ferramentas. Um negócio mais leve.</h2>
-      <p class="lead">Você pode começar por uma e ir somando. Tudo conversa entre si, e a gente explica cada uma sem palavras difíceis.</p>
-    </div>
-    <div class="bento">
-      <article class="card c-7" data-reveal>
-        <div class="txt"><span class="tag">Atendimento</span><h3>Assistente de WhatsApp com IA</h3><p>Responde dúvidas, passa preço, marca horário e chama você quando precisa de uma pessoa.</p><p class="simple"><b>Em palavras simples:</b> um atendente que nunca dorme e conhece o seu negócio.</p></div>
-        <div class="vis" aria-hidden="true">
-          <div class="mini-chat">
-            <div class="msg in">Vocês abrem sábado? E quanto custa a revisão?</div>
-            <div class="msg out"><span class="ai">Assistente</span><br>Abrimos sábado das 8h às 13h. A revisão completa sai por R$ 180. Quer que eu reserve um horário?</div>
-            <div class="msg in">Quero, pode ser às 9h</div>
-            <div class="msg out"><span class="ai">Assistente</span><br>Pronto! Sábado às 9h confirmado. Te mando um lembrete na sexta 👍</div>
-          </div>
-        </div>
-      </article>
-      <article class="card c-5" data-reveal>
-        <div class="txt"><span class="tag">Organização</span><h3>CRM simples</h3><p>Seus clientes numa tela só: quem chegou, quem está negociando e quem já comprou.</p><p class="simple"><b>Em palavras simples:</b> um caderno de clientes que lembra de tudo por você.</p></div>
-        <div class="vis" aria-hidden="true">
-          <div class="kanban">
-            <div class="col"><h5>Novos <span>3</span></h5>
-              <div class="lead-card moving"><b>Marina S.</b><small><span class="dot" style="background:var(--wa)"></span>WhatsApp</small></div>
-              <div class="lead-card"><b>João P.</b><small><span class="dot" style="background:#e1306c"></span>Instagram</small></div>
-            </div>
-            <div class="col"><h5>Conversa <span>2</span></h5>
-              <div class="lead-card"><b>Carla M.</b><small>Orçamento enviado</small></div>
-            </div>
-            <div class="col"><h5>Fechado <span>5</span></h5>
-              <div class="lead-card"><b>Pedro A.</b><small style="color:var(--ok)">R$ 420</small></div>
-              <div class="lead-card"><b>Lúcia F.</b><small style="color:var(--ok)">R$ 180</small></div>
-            </div>
-          </div>
-        </div>
-      </article>
-      <article class="card c-5" data-reveal>
-        <div class="txt"><span class="tag">Rotina</span><h3>Automações</h3><p>Ligamos suas ferramentas para que avisos, cobranças e planilhas se atualizem sozinhos.</p><p class="simple"><b>Em palavras simples:</b> aquela tarefa chata de todo dia passa a acontecer sozinha.</p></div>
-        <div class="vis">
-          <svg class="diagram" viewBox="0 0 420 220" role="img" aria-label="Mensagens do WhatsApp, site e Instagram entram na central e viram agenda, cliente salvo e cobrança">
-            <path id="p1" d="M92 40 C150 40 150 110 172 110"/><path id="p2" d="M92 110 L172 110"/><path id="p3" d="M92 180 C150 180 150 110 172 110"/>
-            <path id="p4" d="M248 110 C270 110 270 40 328 40"/><path id="p5" d="M248 110 L328 110"/><path id="p6" d="M248 110 C270 110 270 180 328 180"/>
-            <g class="node"><rect x="8" y="24" width="84" height="32" rx="9"/><text x="50" y="44" text-anchor="middle">WhatsApp</text></g>
-            <g class="node"><rect x="8" y="94" width="84" height="32" rx="9"/><text x="50" y="114" text-anchor="middle">Site</text></g>
-            <g class="node"><rect x="8" y="164" width="84" height="32" rx="9"/><text x="50" y="184" text-anchor="middle">Instagram</text></g>
-            <g class="hub"><rect x="172" y="88" width="76" height="44" rx="12"/><text x="210" y="114" text-anchor="middle">Vinco</text></g>
-            <g class="node"><rect x="328" y="24" width="84" height="32" rx="9"/><text x="370" y="44" text-anchor="middle">Agenda</text></g>
-            <g class="node"><rect x="328" y="94" width="84" height="32" rx="9"/><text x="370" y="114" text-anchor="middle">CRM</text></g>
-            <g class="node"><rect x="328" y="164" width="84" height="32" rx="9"/><text x="370" y="184" text-anchor="middle">Cobrança</text></g>
-            <circle class="pulse" r="4"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle>
-            <circle class="pulse" r="4"><animateMotion dur="2.6s" begin=".9s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></circle>
-            <circle class="pulse" r="4"><animateMotion dur="2.6s" begin="1.7s" repeatCount="indefinite"><mpath href="#p3"/></animateMotion></circle>
-            <circle class="pulse" r="4"><animateMotion dur="2.6s" begin="1.3s" repeatCount="indefinite"><mpath href="#p4"/></animateMotion></circle>
-            <circle class="pulse" r="4"><animateMotion dur="2.6s" begin="2.1s" repeatCount="indefinite"><mpath href="#p5"/></animateMotion></circle>
-            <circle class="pulse" r="4"><animateMotion dur="2.6s" begin=".4s" repeatCount="indefinite"><mpath href="#p6"/></animateMotion></circle>
-          </svg>
-        </div>
-      </article>
-      <article class="card c-7" data-reveal>
-        <div class="txt"><span class="tag">Presença</span><h3>Sites e páginas que trazem cliente</h3><p>Bonitos, rápidos e já ligados ao seu WhatsApp. Quem visita, chama. Quem chama, entra no seu CRM.</p><p class="simple"><b>Em palavras simples:</b> a vitrine do seu negócio na internet, aberta 24 horas.</p></div>
-        <div class="vis">
-          <div class="browser">
-            <div class="bar"><i></i><i></i><i></i><span>barbeariadozeca.com.br</span></div>
-            <img src="https://images.pexels.com/photos/3105409/pexels-photo-3105409.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Barbeiro cortando o cabelo de um cliente" loading="lazy">
-            <div class="body"><b>Barbearia do Zeca</b><span class="wbtn">Agendar pelo WhatsApp</span></div>
-          </div>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
+<div class="passa" style="--a:var(--fogo);--b:var(--lilas);--c:var(--tinta)" data-de=".5" data-ate=".12" data-tom="tinta"><svg aria-hidden="true"><path pathLength="1"/><circle r="7"/></svg></div>
 
-<!-- NICHES -->
-<section id="nichos" style="padding-top:0">
-  <div class="wrap">
-    <div data-reveal>
-      <span class="eyebrow">Para o seu negócio</span>
-      <h2>Escolha o seu ramo e veja o que dá para fazer</h2>
-      <p class="lead">Exemplos reais do que montamos. Se o seu ramo não está aqui, ele também tem jeito.</p>
-    </div>
-    <div class="niche" data-reveal>
-      <div class="tabs" role="tablist" aria-label="Ramos de negócio" id="tabs"></div>
-      <div class="panel" role="tabpanel" id="panel" aria-live="polite">
-        <div class="ph"><img id="nicheImg" src="" alt=""></div>
-        <div class="tx" id="nicheTx"></div>
+<!-- TESTE AO VIVO -->
+<section class="teste" id="teste" data-tom="tinta">
+  <div class="cx cabeca">
+    <h2 class="dobra">Não acredite. Teste.</h2>
+    <p>Seja o cliente no celular e o dono no painel. Peça um frete, veja a ficha se preencher, mande o valor e feche.</p>
+  </div>
+  <div class="cx">
+    <div class="mesa" id="mesa">
+      <iframe id="demo" title="Demonstração interativa: site, chat e CRM da transportadora" data-src="demos/transportadora/index.html" tabindex="-1"></iframe>
+      <picture class="mesa-foto"><source media="(max-width:900px)" srcset="assets/telas/demo-cel.webp"><img src="assets/telas/demo.webp" alt="" loading="lazy" decoding="async" width="1328" height="740"></picture>
+      <div class="mesa-capa" id="mesaCapa">
+        <a class="btn grande" id="mesaBtn" href="demos/transportadora/index.html">Começar o teste <svg><use href="#i-seta"/></svg></a>
       </div>
     </div>
+    <p class="mesa-pe"><span>Empresa e dados fictícios. Nada é enviado.</span><a href="demos/transportadora/index.html">Abrir em tela cheia</a></p>
   </div>
 </section>
 
-<!-- HOW -->
-<section class="how" id="como">
-  <div class="wrap">
-    <div data-reveal>
-      <span class="eyebrow">Como funciona</span>
-      <h2>Três passos. Sem dor de cabeça.</h2>
-      <p class="lead">Você fala como funciona o seu negócio. A gente cuida da parte técnica.</p>
-    </div>
-    <div class="steps" id="steps">
-      <span class="bar"></span>
-      <div class="step"><span class="num">1</span><h3>Uma conversa</h3><p>Entendemos sua rotina, onde você perde tempo e onde perde cliente. Sem termos técnicos.</p><small>30 minutos</small></div>
-      <div class="step"><span class="num">2</span><h3>Montamos e testamos</h3><p>Configuramos tudo com as informações do seu negócio e testamos antes de ligar.</p><small>Dias, não meses</small></div>
-      <div class="step"><span class="num">3</span><h3>Você usa e a gente acompanha</h3><p>Ensinamos a usar, ajustamos o que precisar e seguimos do seu lado.</p><small>Suporte contínuo</small></div>
-    </div>
-  </div>
-</section>
+<div class="passa" style="--a:var(--lilas);--m:#7a3a86;--b:var(--tinta);--c:var(--fogo)" data-de=".8" data-ate=".5" data-tom="osso"><svg aria-hidden="true"><path pathLength="1"/><circle r="7"/></svg></div>
 
 <!-- SITES -->
-<section id="sites">
-  <div class="wrap">
-    <div data-reveal>
-      <span class="eyebrow">Sites que fazemos</span>
-      <h2>Cada negócio com a sua cara</h2>
-      <p class="lead">Alguns exemplos de sites que entregamos. Clique para navegar como se fosse o seu cliente.</p>
-    </div>
-    <div class="sites">
-      <a class="site" href="demos/brasa-sal/index.html" data-reveal>
-        <div class="prev"><iframe src="demos/brasa-sal/index.html" title="Prévia do site Brasa & Sal" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
-        <div class="meta"><div><small>Restaurante</small><b>Brasa &amp; Sal</b></div><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-      </a>
-      <a class="site" href="demos/prado-lima/index.html" data-reveal>
-        <div class="prev"><iframe src="demos/prado-lima/index.html" title="Prévia do site Prado & Lima" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
-        <div class="meta"><div><small>Advocacia</small><b>Prado &amp; Lima Advogados</b></div><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-      </a>
-      <a class="site" href="demos/sorriso-clinica/index.html" data-reveal>
-        <div class="prev"><iframe src="demos/sorriso-clinica/index.html" title="Prévia do site Clínica Sorriso" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
-        <div class="meta"><div><small>Saúde</small><b>Clínica Sorriso</b></div><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-      </a>
-      <a class="site" href="demos/forma-studio/index.html" data-reveal>
-        <div class="prev"><iframe src="demos/forma-studio/index.html" title="Prévia do site Forma Studio" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
-        <div class="meta"><div><small>Academia</small><b>Forma Studio</b></div><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-      </a>
-    </div>
+<section class="sites" id="sites" data-tom="osso">
+  <div class="cx cabeca meio">
+    <h2 class="dobra">Quatro ramos. Quatro caras.</h2>
+    <p>As empresas são fictícias, os sites funcionam. Abra, navegue e mexa como se fosse o cliente.</p>
   </div>
-</section>
-
-<!-- PLANS -->
-<section id="planos" style="padding-top:0">
-  <div class="wrap">
-    <div data-reveal style="text-align:center;display:flex;flex-direction:column;align-items:center">
-      <span class="eyebrow">Planos</span>
-      <h2>Comece pequeno. Cresça quando quiser.</h2>
-      <p class="lead">O valor depende do tamanho do seu negócio. Na conversa, você recebe uma proposta clara, sem letra miúda.</p>
-    </div>
-    <div class="plans">
-      <article class="plan" data-reveal>
-        <h3>Começar</h3><p class="for">Para quem quer parar de perder mensagem</p>
-        <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Assistente no seu WhatsApp</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Respostas para as perguntas mais comuns</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Passa a conversa para você quando precisa</li>
-        </ul>
-        <a class="btn line" href="https://wa.me/5527999408858" data-wa="Olá! Quero saber mais sobre o plano Começar." target="_blank" rel="noopener">Quero o plano Começar</a>
-      </article>
-      <article class="plan hot" data-reveal>
-        <span class="badge">Mais escolhido</span>
-        <h3>Organizar</h3><p class="for">Para quem quer atender e vender com método</p>
-        <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Tudo do plano Começar</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>CRM simples com seus clientes</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Agendamento e lembretes automáticos</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Treinamento para você e sua equipe</li>
-        </ul>
-        <a class="btn" href="https://wa.me/5527999408858" data-wa="Olá! Quero saber mais sobre o plano Organizar." target="_blank" rel="noopener">Quero o plano Organizar</a>
-      </article>
-      <article class="plan" data-reveal>
-        <h3>Crescer</h3><p class="for">Para quem quer a operação toda conectada</p>
-        <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Tudo do plano Organizar</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Automações sob medida</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Site ou página de captação</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Relatório mensal e suporte prioritário</li>
-        </ul>
-        <a class="btn line" href="https://wa.me/5527999408858" data-wa="Olá! Quero saber mais sobre o plano Crescer." target="_blank" rel="noopener">Quero o plano Crescer</a>
-      </article>
-    </div>
-    <p class="plans-note">Sem fidelidade. Se não fizer sentido para você, é só cancelar.</p>
-  </div>
-</section>
-
-<!-- FAQ -->
-<section id="duvidas" style="padding-top:0">
-  <div class="wrap faq-grid">
-    <div data-reveal>
-      <span class="eyebrow">Dúvidas</span>
-      <h2>Perguntas que todo mundo faz</h2>
-      <p class="lead">Não achou a sua? Mande no WhatsApp que a gente responde rapidinho.</p>
-    </div>
-    <div class="faq" data-reveal>
-      <details open><summary>Preciso entender de tecnologia?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Não. Você explica como seu negócio funciona e a gente configura tudo. Depois ensinamos a usar no celular, passo a passo.</p></details>
-      <details><summary>Quanto custa?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Depende do tamanho do seu negócio e do que você quer resolver. Depois da primeira conversa, você recebe uma proposta com valor fechado, por escrito e sem surpresa no fim do mês.</p></details>
-      <details><summary>Funciona no WhatsApp que eu já uso?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Sim. Usamos o seu número comercial. Na conversa inicial explicamos o que muda e o que continua igual.</p></details>
-      <details><summary>E se o assistente não souber responder?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Ele avisa o cliente que vai chamar alguém e passa a conversa para você, com o resumo do que já foi falado.</p></details>
-      <details><summary>Quanto tempo leva para ficar pronto?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Depende do que você precisa. Um assistente simples fica pronto em poucos dias. Projetos maiores, a gente combina o prazo na proposta.</p></details>
-      <details><summary>Os dados dos meus clientes ficam seguros?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Sim. Seguimos a LGPD: os dados servem só para o atendimento do seu negócio, o acesso é restrito e você pode pedir a exclusão quando quiser.</p></details>
-      <details><summary>Tem fidelidade ou multa?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Não. Você fica porque está funcionando, não porque assinou contrato.</p></details>
-    </div>
-  </div>
-</section>
-
-<!-- FINAL CTA -->
-<section class="final" id="contato">
-  <div class="wrap">
-    <div class="final-box" data-reveal>
-      <div class="tx">
-        <span class="eyebrow" style="color:#c4c0b8">Vamos conversar</span>
-        <h2>Descubra o que dá para automatizar no seu negócio</h2>
-        <p>Uma conversa rápida, sem compromisso. Você sai sabendo exatamente o que faria diferença na sua rotina.</p>
-        <div class="cta">
-          <a class="btn acc" href="https://wa.me/5527999408858" data-wa="Olá! Vim pelo site da Vinco Hub e quero entender o que dá para automatizar no meu negócio." target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
-            Chamar no WhatsApp</a>
-        </div>
+  <div class="pilha">
+    <article class="proj" style="--f:#e8a24a;--t:#1a1210;--fonte:Fraunces,serif;--peso:500" data-tom="tinta">
+      <div class="proj-in">
+        <div class="proj-tx"><h3>Brasa &amp; Sal</h3><p>Restaurante. O site dá fome antes do cardápio.</p><ul><li>Cardápio com preços</li><li>Pedido de reserva</li><li>História da casa</li></ul><a class="btn" href="demos/brasa-sal/index.html">Abrir o site <svg><use href="#i-seta"/></svg></a></div>
+        <a class="vitrine" href="demos/brasa-sal/index.html" tabindex="-1" aria-hidden="true"><span class="nav-fr"><img src="assets/telas/brasa-sal.webp" srcset="assets/telas/brasa-sal-640.webp 640w, assets/telas/brasa-sal.webp 1120w" sizes="(max-width:900px) 300px, 1000px" alt="" loading="lazy" decoding="async" width="1120" height="2700"></span><span class="cel-fr"><img src="assets/telas/brasa-sal-cel.webp" alt="" loading="lazy" decoding="async" width="400" height="2900"></span></a>
       </div>
-      <div class="ph"><img src="https://images.pexels.com/photos/3756679/pexels-photo-3756679.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Empreendedora sorrindo enquanto trabalha no notebook" loading="lazy"></div>
+    </article>
+    <article class="proj" style="--f:#0f1b33;--t:#f6f2ea;--fonte:'Cormorant Garamond',serif;--peso:600" data-tom="osso">
+      <div class="proj-in">
+        <div class="proj-tx"><h3>Prado &amp; Lima</h3><p>Advocacia. Sério, sem ser frio.</p><ul><li>Áreas de atuação explicadas</li><li>Equipe com nome e rosto</li><li>Pedido de consulta</li></ul><a class="btn" href="demos/prado-lima/index.html">Abrir o site <svg><use href="#i-seta"/></svg></a></div>
+        <a class="vitrine" href="demos/prado-lima/index.html" tabindex="-1" aria-hidden="true"><span class="nav-fr"><img src="assets/telas/prado-lima.webp" srcset="assets/telas/prado-lima-640.webp 640w, assets/telas/prado-lima.webp 1120w" sizes="(max-width:900px) 300px, 1000px" alt="" loading="lazy" decoding="async" width="1120" height="2700"></span><span class="cel-fr"><img src="assets/telas/prado-lima-cel.webp" alt="" loading="lazy" decoding="async" width="400" height="2900"></span></a>
+      </div>
+    </article>
+    <article class="proj" style="--f:#a8ecdf;--t:#0b2f2b;--fonte:'Plus Jakarta Sans',sans-serif;--peso:800" data-tom="tinta">
+      <div class="proj-in">
+        <div class="proj-tx"><h3>Clínica Sorriso</h3><p>Odontologia. Acalma antes da primeira consulta.</p><ul><li>Tratamentos sem palavra difícil</li><li>Convênios aceitos</li><li>Pedido de avaliação</li></ul><a class="btn" href="demos/sorriso-clinica/index.html">Abrir o site <svg><use href="#i-seta"/></svg></a></div>
+        <a class="vitrine" href="demos/sorriso-clinica/index.html" tabindex="-1" aria-hidden="true"><span class="nav-fr"><img src="assets/telas/sorriso-clinica.webp" srcset="assets/telas/sorriso-clinica-640.webp 640w, assets/telas/sorriso-clinica.webp 1120w" sizes="(max-width:900px) 300px, 1000px" alt="" loading="lazy" decoding="async" width="1120" height="2700"></span><span class="cel-fr"><img src="assets/telas/sorriso-clinica-cel.webp" alt="" loading="lazy" decoding="async" width="400" height="2900"></span></a>
+      </div>
+    </article>
+    <article class="proj" style="--f:#c6ff3d;--t:#0a0a0a;--fonte:'Archivo Black',sans-serif;--peso:400" data-tom="tinta">
+      <div class="proj-in">
+        <div class="proj-tx"><h3>FORMA</h3><p>Academia. Dá vontade de treinar hoje.</p><ul><li>Grade de aulas com filtro</li><li>Planos lado a lado</li><li>Pedido de aula grátis</li></ul><a class="btn" href="demos/forma-studio/index.html">Abrir o site <svg><use href="#i-seta"/></svg></a></div>
+        <a class="vitrine" href="demos/forma-studio/index.html" tabindex="-1" aria-hidden="true"><span class="nav-fr"><img src="assets/telas/forma-studio.webp" srcset="assets/telas/forma-studio-640.webp 640w, assets/telas/forma-studio.webp 1120w" sizes="(max-width:900px) 300px, 1000px" alt="" loading="lazy" decoding="async" width="1120" height="2700"></span><span class="cel-fr"><img src="assets/telas/forma-studio-cel.webp" alt="" loading="lazy" decoding="async" width="400" height="2900"></span></a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<div class="passa" style="--a:#c6ff3d;--b:var(--osso);--c:var(--fogo)" data-de=".5" data-ate=".1" data-tom="tinta"><svg aria-hidden="true"><path pathLength="1"/><circle r="7"/></svg></div>
+
+<!-- SOLUÇÕES -->
+<section class="solucoes" id="solucoes" data-tom="tinta">
+  <div class="cx cabeca">
+    <h2 class="dobra">Comece por uma. Ligue o resto depois.</h2>
+    <p>São quatro peças que conversam entre si. Todas abaixo funcionam: mexa à vontade.</p>
+  </div>
+  <div class="cx">
+    <div class="leque" id="leque">
+      <article class="folha ativa" style="--f:var(--fogo);--t:var(--tinta)">
+        <button type="button" class="folha-t" aria-expanded="true"><span>Assistente de WhatsApp</span></button>
+        <div class="folha-c"><div>
+          <div class="folha-tx"><h3>Um atendente que nunca dorme</h3><p>Responde dúvidas, passa preço, marca horário e chama você quando precisa de uma pessoa.</p></div>
+          <div class="mini mini-zap" id="miniZap"><div class="mz-log" aria-live="polite"><p class="m eu">Boa noite! Meu carro está fazendo um barulho estranho</p><p class="m">Boa noite! Tenho horário amanhã às 8h para dar uma olhada. Quer que eu reserve?</p><p class="m eu">Quero!</p><p class="m">Reservado. Agora teste você: toque em uma pergunta.</p></div><div class="mz-chips"><button type="button">Vocês abrem sábado?</button><button type="button">Quanto custa a revisão?</button><button type="button">Quero falar com alguém</button></div></div>
+        </div></div>
+      </article>
+      <article class="folha" style="--f:var(--lilas);--t:var(--tinta)">
+        <button type="button" class="folha-t" aria-expanded="false"><span>CRM simples</span></button>
+        <div class="folha-c"><div>
+          <div class="folha-tx"><h3>Um caderno de clientes que lembra de tudo</h3><p>Quem chegou, quem está negociando e quem já comprou, numa tela só. Toque em um cliente para avançar.</p></div>
+          <div class="mini mini-crm" id="miniCrm"></div>
+        </div></div>
+      </article>
+      <article class="folha" style="--f:var(--mata);--t:#eafff6">
+        <button type="button" class="folha-t" aria-expanded="false"><span>Automações</span></button>
+        <div class="folha-c"><div>
+          <div class="folha-tx"><h3>A tarefa chata acontece sozinha</h3><p>Avisos, cobranças e planilhas se atualizam sem ninguém lembrar. Ligue e desligue os fios.</p></div>
+          <div class="mini mini-auto" id="miniAuto"><svg aria-hidden="true"></svg><span class="ma-nucleo">Cliente fechou</span><div class="ma-lista"><button type="button" aria-pressed="true">Avisa o cliente</button><button type="button" aria-pressed="true">Cria a cobrança</button><button type="button" aria-pressed="false">Atualiza a planilha</button><button type="button" aria-pressed="false">Pede avaliação</button></div></div>
+        </div></div>
+      </article>
+      <article class="folha" style="--f:var(--tinta);--t:var(--osso)">
+        <button type="button" class="folha-t" aria-expanded="false"><span>Sites e páginas</span></button>
+        <div class="folha-c"><div>
+          <div class="folha-tx"><h3>A vitrine aberta 24 horas</h3><p>Bonita, rápida e ligada ao seu WhatsApp. Quem visita, chama. Quem chama, entra no CRM. Troque a roupa do site.</p></div>
+          <div class="mini mini-site" id="miniSite" data-r="0"><div class="ms-tela"><span class="ms-nome">Barbearia do Zeca</span><span class="ms-tit">Corte, barba e boa conversa.</span><span class="ms-btn">Agendar pelo WhatsApp</span></div><div class="ms-cores" role="group" aria-label="Estilo do site"><button type="button" aria-pressed="true">Clássico</button><button type="button" aria-pressed="false">Moderno</button><button type="button" aria-pressed="false">Ousado</button></div></div>
+        </div></div>
+      </article>
     </div>
+  </div>
+</section>
+
+<!-- RAMOS -->
+<section class="nichos" id="nichos" data-tom="tinta">
+  <div class="cx nichos-g">
+    <div class="nichos-l">
+      <h2 class="dobra">E no seu ramo?</h2>
+      <div class="ramos" role="tablist" aria-label="Ramos de negócio" id="ramos"></div>
+    </div>
+    <div class="nichos-r" role="tabpanel" id="ramoPainel" tabindex="0">
+      <div class="sanfona" id="sanfona"></div>
+      <div class="ramo-tx" id="ramoTx" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<div class="passa" style="--a:var(--osso);--m:var(--fogo);--mp:46%;--b:var(--tinta);--c:var(--lilas)" data-de=".1" data-ate=".5" data-tom="osso"><svg aria-hidden="true"><path pathLength="1"/><circle r="7"/></svg></div>
+
+<!-- VIRADA -->
+<section class="virada" id="virada" data-tom="osso">
+  <div class="cx">
+    <p class="acende" id="acende">Cliente que espera, esfria. Enquanto a mensagem fica parada, ele já está perguntando para o próximo da lista.</p>
+    <div class="vira-topo"><h2 class="dobra">O que muda no seu dia</h2><div class="chave" role="group" aria-label="Comparar antes e depois"><button type="button" aria-pressed="true" data-m="0">Hoje</button><button type="button" aria-pressed="false" data-m="1">Com a Vinco</button></div></div>
+    <div class="abas" id="abas">
+      <article class="aba"><div class="ab-in"><div class="ab f"><h3>Cliente esperando</h3><p>A mensagem chega às 22h e só é respondida no dia seguinte. O cliente já fechou com outro.</p></div><div class="ab v"><h3>Resposta na hora</h3><p>O assistente responde em segundos, 24 horas, com as informações do seu negócio.</p></div></div></article>
+      <article class="aba"><div class="ab-in"><div class="ab f"><h3>Agenda no caderno</h3><p>Horário marcado no papel, cliente que esquece e falta sem avisar.</p></div><div class="ab v"><h3>Agenda que se organiza</h3><p>O cliente escolhe o horário pelo WhatsApp e recebe lembrete na véspera.</p></div></div></article>
+      <article class="aba"><div class="ab-in"><div class="ab f"><h3>Contatos espalhados</h3><p>Clientes no celular, na planilha e na memória. Ninguém sabe quem comprou o quê.</p></div><div class="ab v"><h3>Tudo num lugar só</h3><p>Cada cliente com histórico, etapa e próximo passo. Você vê tudo numa tela.</p></div></div></article>
+      <article class="aba"><div class="ab-in"><div class="ab f"><h3>Trabalho repetido</h3><p>Copiar, colar, mandar cobrança, avisar que ficou pronto. Todo dia, a mesma coisa.</p></div><div class="ab v"><h3>Rotina no automático</h3><p>Avisos, cobranças e relatórios saem sozinhos. Você cuida do que importa.</p></div></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- COMO -->
+<section class="como" id="como" data-tom="osso">
+  <div class="cx">
+    <h2 class="dobra">Três passos. Sem dor de cabeça.</h2>
+    <div class="passos" id="passos">
+      <svg aria-hidden="true"><path class="base"/><path class="luz" pathLength="1"/><circle r="8"/></svg>
+      <div class="passo"><b>1</b><h3>Uma conversa</h3><p>Entendemos sua rotina, onde você perde tempo e onde perde cliente. Sem termos técnicos, em 30 minutos.</p></div>
+      <div class="passo"><b>2</b><h3>Montamos e testamos</h3><p>Configuramos tudo com as informações do seu negócio e testamos antes de ligar. Dias, não meses.</p></div>
+      <div class="passo"><b>3</b><h3>Você usa, a gente acompanha</h3><p>Ensinamos a usar, ajustamos o que precisar e seguimos do seu lado.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="passa" style="--a:var(--tinta);--m:#8d5fe0;--mp:54%;--b:var(--osso);--c:var(--fogo)" data-de=".85" data-ate=".5" data-tom="tinta"><svg aria-hidden="true"><path pathLength="1"/><circle r="7"/></svg></div>
+
+<!-- PLANOS -->
+<section class="planos" id="planos" data-tom="tinta">
+  <div class="cx cabeca meio">
+    <h2 class="dobra">Comece pequeno. Cresça quando quiser.</h2>
+    <p>O valor depende do tamanho do seu negócio. Na conversa, você recebe uma proposta clara, sem letra miúda.</p>
+  </div>
+  <div class="cx planos-g">
+    <article class="plano"><h3>Começar</h3><p>Para quem quer parar de perder mensagem</p><ul><li>Assistente no seu WhatsApp</li><li>Respostas para as perguntas mais comuns</li><li>Passa a conversa para você quando precisa</li></ul><a class="btn vazado" data-wa="Olá! Quero saber mais sobre o plano Começar." href="https://wa.me/5527999408858" target="_blank" rel="noopener">Quero o Começar</a></article>
+    <article class="plano forte"><h3>Organizar</h3><p>Para quem quer atender e vender com método</p><ul><li>Tudo do plano Começar</li><li>CRM simples com seus clientes</li><li>Agendamento e lembretes automáticos</li><li>Treinamento para você e sua equipe</li></ul><a class="btn" data-wa="Olá! Quero saber mais sobre o plano Organizar." href="https://wa.me/5527999408858" target="_blank" rel="noopener">Quero o Organizar</a></article>
+    <article class="plano"><h3>Crescer</h3><p>Para quem quer a operação toda conectada</p><ul><li>Tudo do plano Organizar</li><li>Automações sob medida</li><li>Site ou página de captação</li><li>Relatório mensal e suporte prioritário</li></ul><a class="btn vazado" data-wa="Olá! Quero saber mais sobre o plano Crescer." href="https://wa.me/5527999408858" target="_blank" rel="noopener">Quero o Crescer</a></article>
+  </div>
+  <p class="cx planos-pe">Sem fidelidade. Se não fizer sentido para você, é só cancelar.</p>
+</section>
+
+<!-- DÚVIDAS -->
+<section class="duvidas" id="duvidas" data-tom="tinta">
+  <div class="cx duv-g">
+    <h2 class="dobra">Perguntas que todo mundo faz</h2>
+    <div class="faq">
+      <details open><summary>Preciso entender de tecnologia?<svg><use href="#i-mais"/></svg></summary><p>Não. Você explica como seu negócio funciona e a gente configura tudo. Depois ensinamos a usar no celular, passo a passo.</p></details>
+      <details><summary>Quanto custa?<svg><use href="#i-mais"/></svg></summary><p>Depende do tamanho do seu negócio e do que você quer resolver. Depois da primeira conversa, você recebe uma proposta com valor fechado, por escrito e sem surpresa no fim do mês.</p></details>
+      <details><summary>Funciona no WhatsApp que eu já uso?<svg><use href="#i-mais"/></svg></summary><p>Sim. Usamos o seu número comercial. Na conversa inicial explicamos o que muda e o que continua igual.</p></details>
+      <details><summary>E se o assistente não souber responder?<svg><use href="#i-mais"/></svg></summary><p>Ele avisa o cliente que vai chamar alguém e passa a conversa para você, com o resumo do que já foi falado.</p></details>
+      <details><summary>Quanto tempo leva para ficar pronto?<svg><use href="#i-mais"/></svg></summary><p>Depende do que você precisa. Um assistente simples fica pronto em poucos dias. Projetos maiores, a gente combina o prazo na proposta.</p></details>
+      <details><summary>Os dados dos meus clientes ficam seguros?<svg><use href="#i-mais"/></svg></summary><p>Sim. Seguimos a LGPD: os dados servem só para o atendimento do seu negócio, o acesso é restrito e você pode pedir a exclusão quando quiser.</p></details>
+      <details><summary>Tem fidelidade ou multa?<svg><use href="#i-mais"/></svg></summary><p>Não. Você fica porque está funcionando, não porque assinou contrato.</p></details>
+    </div>
+  </div>
+</section>
+
+<div class="passa" style="--a:var(--osso);--b:var(--fogo);--c:var(--tinta)" data-de=".78" data-ate=".22" data-tom="tinta"><svg aria-hidden="true"><path pathLength="1"/><circle r="7"/></svg></div>
+
+<!-- CONTATO -->
+<section class="contato" id="contato" data-tom="tinta">
+  <canvas class="pano" id="pano2" aria-hidden="true"></canvas>
+  <div class="cx contato-g">
+    <div>
+      <h2 class="dobra">Vamos ligar os pontos do seu negócio?</h2>
+      <p>Escolha o que faz sentido. A mensagem se escreve sozinha e você só envia.</p>
+    </div>
+    <form class="monta" id="monta">
+      <fieldset><legend>O que você quer ligar?</legend>
+        <label><input type="checkbox" value="um site"><span>Site</span></label>
+        <label><input type="checkbox" value="o assistente de WhatsApp" checked><span>Assistente de WhatsApp</span></label>
+        <label><input type="checkbox" value="o CRM"><span>CRM</span></label>
+        <label><input type="checkbox" value="automações"><span>Automações</span></label>
+      </fieldset>
+      <label class="campo">Qual é o seu ramo?<select id="montaRamo"><option value="">Escolher</option></select></label>
+      <div class="previa" aria-live="polite"><p class="m eu" id="previa"></p></div>
+      <a class="btn grande" id="montaBtn" href="https://wa.me/5527999408858" target="_blank" rel="noopener"><svg><use href="#i-zap"/></svg> Abrir no WhatsApp</a>
+    </form>
   </div>
 </section>
 </main>
 
-<footer>
-  <div class="wrap foot">
-    <span>© 2026 Vinco Hub · Atendimento, organização e vendas no automático</span>
-    <span>Fotos: Pexels · Sites de exemplo com conteúdo fictício</span>
-  </div>
+<footer class="pe" data-tom="osso">
+  <div class="pe-nome" id="peNome" aria-hidden="true">Vinco Hub</div>
+  <div class="cx pe-l"><span>© 2026 Vinco Hub. Site, WhatsApp e CRM no mesmo fio.</span><span>Fotos: Pexels. Demonstrações com empresas e dados fictícios.</span><button type="button" id="movim">Pausar os efeitos</button></div>
 </footer>
 
-<a class="fab" href="https://wa.me/5527999408858" data-wa="Olá! Vim pelo site da Vinco Hub." target="_blank" rel="noopener" aria-label="Chamar no WhatsApp">
-  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
-</a>
-
-<script>
-(function(){
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var check = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>';
-  var pex = function(id,w){return 'https://images.pexels.com/photos/'+id+'/pexels-photo-'+id+'.jpeg?auto=compress&cs=tinysrgb&w='+(w||1000)};
-
-  /* headline: split into words for the staggered reveal */
-  document.querySelectorAll('.split').forEach(function(h){
-    var i = 0, frag = document.createDocumentFragment();
-    [].slice.call(h.childNodes).forEach(function(node){
-      if(node.nodeType === 3){
-        node.textContent.split(/(\s+)/).forEach(function(part){
-          if(!part) return;
-          if(/^\s+$/.test(part)){ frag.appendChild(document.createTextNode(' ')); return; }
-          var s = document.createElement('span'); s.className='w'; s.style.setProperty('--i', i++); s.textContent = part; frag.appendChild(s);
-        });
-      } else { node.classList.add('w'); node.style.setProperty('--i', i++); frag.appendChild(node); }
-    });
-    h.innerHTML = ''; h.appendChild(frag);
-  });
-
-  /* entrance */
-  requestAnimationFrame(function(){ requestAnimationFrame(function(){ document.body.classList.add('ready') }) });
-
-  /* WhatsApp links with a ready-made message */
-  var WA = '5527999408858';
-  var waLink = function(msg){ return 'https://wa.me/'+WA+'?text='+encodeURIComponent(msg) };
-  document.querySelectorAll('[data-wa]').forEach(function(a){ a.href = waLink(a.dataset.wa) });
-
-  /* marquee: duplicate each track so the loop is seamless */
-  document.querySelectorAll('.track').forEach(function(t){
-    t.innerHTML += t.innerHTML;
-    [].slice.call(t.children, t.children.length/2).forEach(function(c){ c.setAttribute('aria-hidden','true') });
-  });
-
-  /* stagger items that reveal together */
-  document.querySelectorAll('.ba-grid,.bento,.sites,.plans').forEach(function(g){
-    [].forEach.call(g.querySelectorAll(':scope > [data-reveal]'), function(el, i){ el.style.transitionDelay = (i % 4) * 90 + 'ms' });
-  });
-
-  /* scroll progress + hero parallax (one rAF loop) */
-  var bar = document.querySelector('.progress'), heroImg = document.querySelector('.photo img'), ticking = false;
-  function onFrame(){
-    var h = document.documentElement.scrollHeight - innerHeight;
-    bar.style.transform = 'scaleX(' + (h > 0 ? scrollY / h : 0) + ')';
-    if(!reduce && scrollY < innerHeight * 1.2) heroImg.style.transform = 'translateY(' + (scrollY * .08) + 'px) scale(1.06)';
-    ticking = false;
-  }
-  window.addEventListener('scroll', function(){ if(!ticking){ ticking = true; requestAnimationFrame(onFrame) } }, {passive:true});
-  onFrame();
-
-  /* pointer spotlight on cards (only on devices with a real mouse) */
-  if(window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce){
-    document.querySelectorAll('.card,.plan,.site').forEach(function(c){
-      c.classList.add('spot');
-      c.addEventListener('pointermove', function(e){ var r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
-    });
-  }
-
-  /* header border + mobile menu */
-  var header = document.querySelector('header');
-  var onScroll = function(){header.classList.toggle('scrolled', window.scrollY > 8)};
-  onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
-  var burger = document.querySelector('.burger');
-  burger.addEventListener('click', function(){
-    var open = header.classList.toggle('open');
-    burger.setAttribute('aria-expanded', open);
-    burger.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
-  });
-  document.querySelectorAll('.drawer a').forEach(function(a){a.addEventListener('click', function(){header.classList.remove('open'); burger.setAttribute('aria-expanded', false)})});
-
-  /* reveal on scroll */
-  var io = new IntersectionObserver(function(es){
-    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, {threshold:.15, rootMargin:'0px 0px -40px 0px'});
-  document.querySelectorAll('[data-reveal], #steps').forEach(function(el){io.observe(el)});
-
-  /* hero chat loop */
-  var chat = document.getElementById('chat'), toast = document.getElementById('toast');
-  var script = [
-    ['in','Oi! Vocês entregam buquê hoje?'],
-    ['out','Oi! Entregamos sim, até as 18h 🌷 Quer ver as opções de hoje?'],
-    ['in','Quero! Algo até R$ 150'],
-    ['out','Separei 3 opções pra você. Posso agendar a entrega para as 16h30?'],
-    ['in','Pode sim, obrigada!']
-  ];
-  function runChat(){
-    chat.innerHTML=''; toast.classList.remove('show');
-    var i = 0;
-    (function next(){
-      if(i >= script.length){ toast.classList.add('show'); setTimeout(runChat, 4200); return; }
-      var m = script[i++];
-      var add = function(){ var d=document.createElement('div'); d.className='msg '+m[0]; d.textContent=m[1]; chat.appendChild(d); setTimeout(next, 1300); };
-      if(m[0]==='out'){ var t=document.createElement('div'); t.className='typing'; t.innerHTML='<i></i><i></i><i></i>'; chat.appendChild(t); setTimeout(function(){ t.remove(); add(); }, 900); }
-      else add();
-    })();
-  }
-  if(reduce){ script.forEach(function(m){var d=document.createElement('div');d.className='msg '+m[0];d.textContent=m[1];chat.appendChild(d)}); toast.classList.add('show'); }
-  else setTimeout(runChat, 700);
-
-  /* before / after */
-  var ba = document.querySelector('.ba'), seg = ba.querySelector('.seg'), knob = seg.querySelector('.knob'), btns = seg.querySelectorAll('button');
-  var icB = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 7v5l3 2"/></svg>';
-  function setMode(mode, instant){
-    var after = mode === 'after';
-    btns.forEach(function(b){b.setAttribute('aria-pressed', b.dataset.mode === mode)});
-    var active = seg.querySelector('[data-mode="'+mode+'"]');
-    knob.style.width = active.offsetWidth+'px';
-    knob.style.transform = 'translateX('+(active.offsetLeft-5)+'px)';
-    seg.classList.toggle('after', after); ba.classList.toggle('is-after', after);
-    ba.querySelectorAll('.ba-card').forEach(function(card){
-      var t = card.querySelector('.t'), ic = card.querySelector('[data-ic]');
-      var apply = function(){
-        t.querySelectorAll('[data-b]').forEach(function(el){ el.textContent = after ? el.dataset.a : el.dataset.b; });
-        ic.innerHTML = after ? check : icB; t.classList.remove('swap');
-      };
-      if(instant){ apply(); } else { t.classList.add('swap'); setTimeout(apply, 220); }
-    });
-  }
-  btns.forEach(function(b){b.addEventListener('click', function(){setMode(b.dataset.mode)})});
-  setMode('before', true);
-  window.addEventListener('resize', function(){ setMode(seg.classList.contains('after')?'after':'before', true) });
-
-  /* niches */
-  var niches = [
-    {k:'Clínicas e consultórios', img:'12745979', alt:'Dentista atendendo paciente no consultório', d:'Menos faltas, agenda cheia e paciente bem atendido desde a primeira mensagem.', u:['Paciente marca consulta pelo WhatsApp, a qualquer hora','Confirmação automática na véspera para reduzir faltas','Lembrete de retorno e de check-up no momento certo']},
-    {k:'Salões e barbearias', img:'7755223', alt:'Cabeleireira finalizando o cabelo de uma cliente', d:'O cliente agenda sozinho e você para de largar a tesoura para responder mensagem.', u:['Agendamento com horário, serviço e profissional','Aviso quando abre um horário vago na agenda','Mensagem automática para quem sumiu há 30 dias']},
-    {k:'Restaurantes e padarias', img:'4913487', alt:'Vitrine de padaria com pães e doces frescos', d:'Cardápio, horário e encomendas respondidos na hora, até no horário de pico.', u:['Cardápio e horário de funcionamento na hora','Reservas e encomendas organizadas numa lista só','Aviso de promoção do dia para clientes fiéis']},
-    {k:'Oficinas e serviços', img:'8986040', alt:'Mecânico trabalhando no motor de um carro', d:'Orçamento rápido, cliente avisado e retorno garantido para a próxima revisão.', u:['Orçamento com fotos recebido e organizado','Aviso automático de que o serviço ficou pronto','Lembrete de revisão meses depois']},
-    {k:'Lojas e comércio', img:'16344382', alt:'Vendedora organizando roupas em uma loja', d:'Vender pelo WhatsApp sem se perder entre conversas, pedidos e trocas.', u:['Catálogo e preços enviados automaticamente','Aviso quando chega o produto que o cliente queria','Pós-venda e pedido de avaliação no Google']},
-    {k:'Escritórios e advocacia', img:'8112178', alt:'Advogado conversando com clientes no escritório', d:'Triagem organizada e cliente informado, sem perder prazo nem documento.', u:['Triagem do caso antes da primeira reunião','Coleta de documentos pelo WhatsApp','Lembretes de reuniões e prazos importantes']},
-    {k:'Academias e estúdios', img:'6111580', alt:'Personal trainer orientando aluno durante treino', d:'Mais alunos entrando e menos alunos sumindo.', u:['Agendamento de aula experimental','Mensagem para reativar aluno que parou de vir','Aviso de mensalidade antes do vencimento']},
-    {k:'Autônomos e prestadores', img:'3874620', alt:'Profissional autônoma trabalhando no notebook em um café', d:'Parecer uma empresa grande, mesmo trabalhando sozinho.', u:['Atendimento profissional enquanto você trabalha','Propostas e cobranças enviadas no prazo','Todos os seus clientes organizados no celular']}
-  ];
-  var tabs = document.getElementById('tabs'), img = document.getElementById('nicheImg'), tx = document.getElementById('nicheTx');
-  niches.forEach(function(n,i){
-    var b = document.createElement('button'); b.className='tab'; b.type='button'; b.setAttribute('role','tab');
-    b.innerHTML = '<span class="n">0'+(i+1)+'</span>'+n.k;
-    b.addEventListener('click', function(){ show(i, true) });
-    tabs.appendChild(b);
-    var pre = new Image(); pre.src = pex(n.img, 900);
-  });
-  function show(i, user){
-    var n = niches[i];
-    tabs.querySelectorAll('.tab').forEach(function(t,j){ t.setAttribute('aria-selected', j===i); t.tabIndex = j===i?0:-1; });
-    img.src = pex(n.img, 900); img.alt = n.alt;
-    tx.innerHTML = '<h3>'+n.k+'</h3><p>'+n.d+'</p><ul class="uses">'+n.u.map(function(x){return '<li>'+check+'<span>'+x+'</span></li>'}).join('')+'</ul><a class="btn" target="_blank" rel="noopener" href="'+waLink('Olá! Tenho um negócio do ramo de '+n.k.toLowerCase()+' e quero saber o que dá para automatizar.')+'">Quero isso no meu negócio</a>';
-    if(user){ tx.classList.remove('fade'); void tx.offsetWidth; tx.classList.add('fade');
-      var tab = tabs.children[i]; if(tabs.scrollWidth > tabs.clientWidth) tabs.scrollTo({left: tab.offsetLeft - 20, behavior: reduce?'auto':'smooth'}); }
-  }
-  tabs.addEventListener('keydown', function(e){
-    var cur = [].indexOf.call(tabs.children, document.activeElement); if(cur<0) return;
-    if(e.key==='ArrowRight'||e.key==='ArrowDown'){ e.preventDefault(); var n=(cur+1)%niches.length; show(n,true); tabs.children[n].focus(); }
-    if(e.key==='ArrowLeft'||e.key==='ArrowUp'){ e.preventDefault(); var p=(cur-1+niches.length)%niches.length; show(p,true); tabs.children[p].focus(); }
-  });
-  show(0);
-
-  /* scale live site previews */
-  function scalePreviews(){ document.querySelectorAll('.prev').forEach(function(p){ var f=p.querySelector('iframe'); f.style.transform='scale('+(p.clientWidth/1280)+')'; }); }
-  scalePreviews(); window.addEventListener('resize', scalePreviews);
-})();
-</script>
+<a class="fab" id="fab" data-wa="Olá! Vim pelo site da Vinco Hub." href="https://wa.me/5527999408858" target="_blank" rel="noopener" aria-label="Chamar no WhatsApp"><svg><use href="#i-zap"/></svg></a>
+<div class="liga" id="liga" role="region" aria-label="Movimento da página" hidden><p>As animações deste aparelho estão desligadas. Quer ver o site com movimento?</p><button class="btn" type="button" id="ligaSim">Ligar os efeitos</button><button type="button" class="liga-nao" id="ligaNao">Agora não</button></div>
+<div class="cursor" id="cursor" aria-hidden="true"><span>Abrir site</span></div>
+<script src="assets/vinco.js" defer></script>
 </body>
 </html>
